@@ -288,6 +288,31 @@ footer .spacer { flex: 1; }
 .about p { font-size: 15px; line-height: 1.7; color: var(--ink-2); }
 .about p b { color: var(--ink); }
 
+/* ---------- 邀请气泡 ---------- */
+.invite-bubble {
+  position: absolute; top: 16px; right: 16px; z-index: 5;
+  width: 128px; height: 128px; border-radius: 50%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; text-decoration: none; gap: 1px;
+  background: radial-gradient(circle at 32% 28%, #ffe9a8, #f5c542 58%, #e0a81e);
+  color: #3a2c05; border: 1px solid rgba(146, 108, 10, .45);
+  box-shadow: 0 10px 26px rgba(160, 118, 10, .35), inset 0 1px 0 rgba(255, 255, 255, .65);
+  animation: ib-float 3.2s ease-in-out infinite;
+  transition: transform .18s ease;
+}
+.invite-bubble:hover { transform: scale(1.06); animation-play-state: paused; }
+.invite-bubble::after {
+  content: ""; position: absolute; inset: -7px; border-radius: 50%;
+  border: 2px solid rgba(224, 168, 30, .55); animation: ib-pulse 2.2s ease-out infinite;
+  pointer-events: none;
+}
+.ib-tag { font-family: var(--mono); font-size: 10px; letter-spacing: .18em; color: #7a5c07; }
+.ib-big { font-size: 21px; font-weight: 700; line-height: 1.15; }
+.ib-mid { font-size: 12.5px; font-weight: 600; }
+.ib-cta { font-family: var(--mono); font-size: 10.5px; margin-top: 3px; color: #6d5306; }
+@keyframes ib-float { 0%, 100% { margin-top: 0; } 50% { margin-top: -7px; } }
+@keyframes ib-pulse { 0% { transform: scale(.94); opacity: .9; } 70% { transform: scale(1.12); opacity: 0; } 100% { opacity: 0; } }
+
 /* ---------- 响应式 ---------- */
 @media (max-width: 1080px) {
   body { overflow: auto; }
@@ -296,4 +321,6 @@ footer .spacer { flex: 1; }
   section.graph { min-height: 52vh; }
   aside.detail { width: auto; margin: 10px 12px; }
   .search-wrap input { width: 180px; }
+  .invite-bubble { width: 104px; height: 104px; top: 10px; right: 10px; }
+  .ib-big { font-size: 17px; }
 }
