@@ -343,6 +343,12 @@
         (n.example.link ? `<br><button class="open-link" data-open="${n.example.link}">打开 ${esc((byId(n.example.link) || {}).title || "")} ›</button>` : "") + "</div>";
     }
     if (n.tip) h += `<h3 class="sec">小提示</h3><p class="sec-body">${esc(n.tip)}</p>`;
+    if (n.check) {
+      h += `<h3 class="sec">算搭对了 · 验收</h3>` +
+        `<div class="ck-row"><span>试跑看什么</span><p>${esc(n.check.watch)}</p></div>` +
+        `<div class="ck-row"><span>这样算对</span><p>${esc(n.check.right)}</p></div>` +
+        `<div class="ck-row wrong"><span>这样算错 · 停手</span><p>${esc(n.check.wrong)}</p></div>`;
+    }
     if (n.code) {
       h += `<div class="actions">
         <button class="btn-black" data-copy="code">复制提示词</button>
@@ -487,6 +493,7 @@
         if (n.memories && n.memories.length) text += "记忆：\n" + n.memories.map((m) => "- " + m).join("\n") + "\n";
         if (n.routines && n.routines.length) text += "例程：\n" + n.routines.map((r) => "- " + r.name + "：" + r.note).join("\n") + "\n";
         text += "禁区：不经我确认，不发送任何消息、不花一分钱、不删任何东西。\n没有变化时保持沉默；有结果时用大白话简短汇报，先说最重要的。";
+        if (n.check) text += "\n验收：先只读跑三天。这样算对——" + n.check.right + "\n出现这些情况就停下来问我——" + n.check.wrong;
       }
       if (text && navigator.clipboard) {
         navigator.clipboard.writeText(text).then(() => { const old = copier.textContent; copier.textContent = "已复制 ✓"; setTimeout(() => { copier.textContent = old; }, 1600); });
