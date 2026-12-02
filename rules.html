@@ -10,7 +10,7 @@
 <body>
 
 <header class="site-nav">
-  <a class="brand" href="index.html"><span class="bmark" aria-hidden="true"></span>Grok Bot OS 中文版</a>
+  <a class="brand" href="index.html"><span class="bmark" aria-hidden="true"></span>Grok Bot 指南中文版</a>
   <nav aria-label="栏目">
     <a href="index.html">首页</a>
     <a href="learn.html">入门</a>
@@ -19,6 +19,7 @@
     <a href="cases.html">样例</a>
     <a href="lab.html">演练</a>
     <a href="sources.html">来源</a>
+    <a href="agent.html">搭建包</a>
   </nav>
   <a class="nav-invite" href="https://grok.com/refer/bot?code=VNRKPA5R7CT5" target="_blank" rel="noopener">领 2 周 Premium</a>
 </header>
@@ -87,24 +88,41 @@
     ${n.sourceUrl ? `<p style="font-size:14px"><a href="${esc(n.sourceUrl)}" target="_blank" rel="noopener">出处：x.ai 官方指南《Grok Bot for Work》</a></p>` : ""}
   `).join("");
 
-  /* 其余提示词与提示包：台账行 */
+  /* 其余提示词与提示包：台账行（带一键复制起手式） */
   const rows = NODES.filter((n) => (n.kind === "prompt" && !n.code) || n.kind === "pack");
   document.getElementById("promptRows").innerHTML = rows.map((n) => `
-    <div class="ledger-row" style="grid-template-columns:1fr auto">
+    <div class="ledger-row" style="grid-template-columns:1fr auto auto">
       <span class="lr-main"><b>${esc(n.title)}</b><span>${esc(n.desc || n.meta || (n.kind === "pack" ? "提示包" : "官方提示词"))}</span></span>
       <span class="lr-side">${n.kind === "pack" ? "提示包" : "官方提示词"}${n.pending ? " · 待补全" : ""}</span>
+      <span class="copy-cell"><button class="copy-btn" data-starter="${esc(n.id)}">复制起手提示词</button></span>
     </div>`).join("");
 
   document.addEventListener("click", (e) => {
     const b = e.target.closest("[data-copycode]");
-    if (!b) return;
-    const n = NODE_BY_ID[b.dataset.copycode];
-    if (n && n.code && navigator.clipboard) {
-      navigator.clipboard.writeText(n.code).then(() => {
-        const old = b.textContent;
-        b.textContent = "已复制";
-        setTimeout(() => { b.textContent = old; }, 1600);
-      });
+    if (b) {
+      const n = NODE_BY_ID[b.dataset.copycode];
+      if (n && n.code && navigator.clipboard) {
+        navigator.clipboard.writeText(n.code).then(() => {
+          const old = b.textContent;
+          b.textContent = "已复制";
+          setTimeout(() => { b.textContent = old; }, 1600);
+        });
+      }
+      return;
+    }
+    const s = e.target.closest("[data-starter]");
+    if (s) {
+      const n = NODE_BY_ID[s.dataset.starter];
+      if (n && navigator.clipboard) {
+        const text = "你是一个「" + n.title + "」机器人。你的唯一工作是：" + (n.desc || n.meta || "") +
+          "\n禁区：不经我确认，不发送任何消息、不花一分钱、不删任何东西。" +
+          "\n没有变化时保持沉默；有结果时用大白话简短汇报，先说最重要的。";
+        navigator.clipboard.writeText(text).then(() => {
+          const old = s.textContent;
+          s.textContent = "已复制";
+          setTimeout(() => { s.textContent = old; }, 1600);
+        });
+      }
     }
   });
 })();

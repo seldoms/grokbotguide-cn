@@ -1,244 +1,239 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Grok Bot OS 中文版 — 当机器人能干活了，人该干什么？</title>
-<meta name="description" content="非官方中文站：不只复刻 Grok Bot 手册，还往前一步——人、事、项目、时间、Bot，五要素讲清这个时代的人机协作。">
-<link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grok Bot 指南中文版 — 人与 Bot 协作图谱</title>
+<!--
+  字体：只用系统无衬线 + 等宽（图号/尺寸标注用），不用衬线标题。
+  动效：只有一次入场（线条描画），其余全是人触发的交互；尊重 prefers-reduced-motion。
+-->
+<style>
+  :root{
+    --blue:#14306B; --deep:#0C2149; --paper:#F2F5FB;
+    --line:rgba(255,255,255,.16); --line-strong:rgba(255,255,255,.55);
+    --muted:rgba(242,245,251,.62); --signal:#FFC400; --signal-ink:#0C2149;
+    --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+    --mono:ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--blue);color:var(--paper);
+    font-family:var(--sans);font-size:16px;line-height:1.65;
+    background-image:
+      linear-gradient(var(--line) 1px,transparent 1px),
+      linear-gradient(90deg,var(--line) 1px,transparent 1px),
+      linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+    background-size:120px 120px,120px 120px,24px 24px,24px 24px;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--paper)}
+  :focus-visible{outline:3px solid var(--signal);outline-offset:3px}
+  ::selection{background:var(--signal);color:var(--signal-ink)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  .fig{font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--muted)}
+  /* 顶栏：细线 + 图号，不做胶囊按钮 */
+  header.top{border-bottom:1px solid var(--line-strong)}
+  header.top .wrap{display:flex;align-items:baseline;gap:20px;padding:14px 24px;flex-wrap:wrap}
+  .brand{font-size:17px;font-weight:700;text-decoration:none}
+  .brand b{color:var(--signal)}
+  header.top nav{display:flex;gap:18px;margin-left:auto;flex-wrap:wrap}
+  header.top nav a{font-size:14px;color:var(--muted);text-decoration:none;border-bottom:1px solid transparent}
+  header.top nav a:hover{color:var(--paper);border-bottom-color:var(--paper)}
+  /* 命题 */
+  .hero{padding:64px 0 8px}
+  .hero h1{font-size:44px;line-height:1.25;margin:14px 0 18px;max-width:22em;letter-spacing:-.01em}
+  .hero h1 .u{border-bottom:4px solid var(--signal)}
+  .hero .answer{font-size:19px;line-height:1.7;max-width:38em;margin:0 0 10px}
+  .hero .answer b{color:var(--signal)}
+  .hero p.sub{color:var(--muted);max-width:40em;margin:0}
+  /* 图谱：SVG 工程图，时间居中，人是唯一的黄色节点 */
+  .sheet{margin:36px 0 8px;border:1px solid var(--line-strong);position:relative}
+  .sheet .fig{position:absolute;top:10px;left:12px}
+  .sheet .scale{position:absolute;top:10px;right:12px}
+  svg.diagram{display:block;width:100%;height:auto}
+  svg.diagram .edge{stroke:var(--line-strong);stroke-width:1.2;fill:none}
+  svg.diagram .edge-lab{font-family:var(--mono);font-size:11px;fill:var(--muted)}
+  svg.diagram .node circle{fill:var(--blue);stroke:var(--paper);stroke-width:1.6}
+  svg.diagram .node text{fill:var(--paper);text-anchor:middle;font-size:19px;font-weight:700}
+  svg.diagram .node .role{font-size:11px;font-weight:400;fill:var(--muted)}
+  svg.diagram .node.human circle{fill:var(--signal);stroke:var(--signal)}
+  svg.diagram .node.human text{fill:var(--signal-ink)}
+  svg.diagram .node.human .role{fill:var(--signal-ink)}
+  svg.diagram a.node:hover circle,svg.diagram a.node:focus circle{stroke-width:3}
+  svg.diagram .dim{stroke:var(--muted);stroke-width:.8;stroke-dasharray:3 3;fill:none}
+  svg.diagram .dim-lab{font-family:var(--mono);font-size:10px;fill:var(--muted)}
+  @keyframes draw{from{stroke-dashoffset:1400}to{stroke-dashoffset:0}}
+  svg.diagram .edge{stroke-dasharray:1400;animation:draw 1.2s ease-out both}
+  @media (prefers-reduced-motion:reduce){svg.diagram .edge{animation:none;stroke-dasharray:none}}
+  /* 五要素：每节一条横线分隔，左名右内容；不用卡片阵列 */
+  section.el{border-top:1px solid var(--line-strong);padding:34px 0 30px;display:grid;grid-template-columns:200px 1fr;gap:28px}
+  section.el h2{font-size:26px;margin:0 0 6px}
+  section.el h2 .dot{display:inline-block;width:12px;height:12px;border-radius:50%;border:2px solid var(--paper);margin-right:10px;vertical-align:2px}
+  section.el h2.human .dot{background:var(--signal);border-color:var(--signal)}
+  section.el .role{color:var(--muted);font-size:14px;margin:0}
+  section.el .body p{margin:0 0 12px;max-width:42em}
+  section.el dl{margin:14px 0 0;max-width:42em;border-top:1px solid var(--line-strong)}
+  section.el dl div{display:grid;grid-template-columns:84px 1fr;gap:14px;padding:9px 0;border-bottom:1px solid var(--line)}
+  section.el dt{font-family:var(--mono);font-size:12px;color:var(--muted);padding-top:3px}
+  section.el dd{margin:0}
+  /* 时间线：横向刻度 */
+  .timeline{border-top:1px solid var(--line-strong);padding:34px 0}
+  .timeline h2{font-size:26px;margin:0 0 18px}
+  .tl{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line-strong)}
+  .tl div{padding:14px 16px 0 0;border-right:1px solid var(--line)}
+  .tl div:last-child{border-right:0}
+  .tl time{font-family:var(--mono);font-size:13px;color:var(--signal)}
+  .tl b{display:block;margin:6px 0 4px}
+  .tl span{color:var(--muted);font-size:14px}
+  /* 去处：索引列表行，不是卡片 */
+  .dest{border-top:1px solid var(--line-strong);padding:34px 0 10px}
+  .dest h2{font-size:26px;margin:0 0 8px}
+  .dest a{display:grid;grid-template-columns:64px 1fr auto;gap:16px;padding:15px 2px;border-bottom:1px solid var(--line);text-decoration:none;align-items:baseline}
+  .dest a:hover{background:rgba(255,255,255,.05)}
+  .dest .k{font-family:var(--mono);font-size:12px;color:var(--muted)}
+  .dest b{font-size:17px}
+  .dest span{color:var(--muted);font-size:14px}
+  /* 邀请气泡：全站唯一的黄色圆 */
+  .invite{position:fixed;right:22px;bottom:22px;z-index:10;width:112px;height:112px;border-radius:50%;
+    background:var(--signal);color:var(--signal-ink);display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;text-decoration:none;font-size:12px;line-height:1.35;box-shadow:0 0 0 6px rgba(255,196,0,.18)}
+  .invite b{font-size:16px}
+  /* 页脚：色板对照，验色用 */
+  footer{border-top:1px solid var(--line-strong);margin-top:44px;padding:22px 0 40px;color:var(--muted);font-size:13.5px}
+  footer .swatches{display:flex;gap:18px;flex-wrap:wrap;margin:10px 0}
+  footer .sw{display:flex;align-items:center;gap:7px;font-family:var(--mono);font-size:12px;color:var(--paper)}
+  footer .sw i{display:inline-block;width:16px;height:16px;border:1px solid var(--line-strong)}
+  @media (max-width:720px){
+    .hero h1{font-size:32px}
+    section.el{grid-template-columns:1fr;gap:8px}
+    .tl{grid-template-columns:1fr 1fr}
+    .tl div{padding-bottom:14px}
+    .invite{width:92px;height:92px;right:14px;bottom:14px}
+  }
+</style>
 </head>
 <body>
-
-<header class="site-nav">
-  <a class="brand" href="index.html"><span class="bmark" aria-hidden="true"></span>Grok Bot OS 中文版</a>
-  <nav aria-label="栏目">
-    <a href="index.html" class="on" aria-current="page">首页</a>
-    <a href="learn.html">入门</a>
-    <a href="atlas.html">编制</a>
-    <a href="rules.html">规矩</a>
-    <a href="cases.html">样例</a>
-    <a href="lab.html">演练</a>
-    <a href="sources.html">来源</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html"><b>■</b> Grok Bot 指南中文版</a>
+  <span class="fig">FIG.00 · 首页 / 总图</span>
+  <nav>
+    <a href="learn.html">学</a>
+    <a href="atlas.html">编</a>
+    <a href="rules.html">法</a>
+    <a href="cases.html">例</a>
+    <a href="lab.html">练</a>
+    <a href="sources.html">源</a>
+    <a href="agent.html">搭建包</a>
   </nav>
-  <a class="nav-invite" href="https://grok.com/refer/bot?code=VNRKPA5R7CT5" target="_blank" rel="noopener">领 2 周 Premium</a>
-</header>
+</div></header>
 
 <main class="wrap">
+  <div class="hero">
+    <p class="fig">FIG.01 · 命题</p>
+    <h1>当机器人能干活了，<span class="u">人该干什么？</span></h1>
+    <p class="answer"><b>人管判断，Bot 管执行，事在台账里流动，时间由例程驱动。</b></p>
+    <p class="sub">这不是一张目录，而是一张协作施工图：五个要素怎么连、每条连线归谁负责、出错时找哪条线。下面这张图就是答案，全站都按它排。</p>
+  </div>
 
-  <section class="hero">
-    <div class="hero-copy">
-      <p class="hero-label">非官方中文站 · 讲人和机器人怎么协作</p>
-      <h1>当机器人能干活了，人该干什么？</h1>
-      <p class="answer">人管判断，Bot 管执行，事在台账里流动，时间由例程驱动。</p>
-      <p class="hero-sub">Grok Bot 给你的不是一个会答题的 AI，而是一支能替你干活的机器人队伍。这本站先把原站的手册完整译过来，再往前走一步：机器人怎么编成队伍、事怎么在人和机器人之间流动、人的时间该花在哪。五个概念，是整本站的骨架。</p>
-      <div class="hero-links">
-        <a class="btn" href="learn.html">从入门开始学</a>
-        <a class="btn-line" href="cases.html">读实战样例</a>
-      </div>
-    </div>
-
-    <svg class="hero-graph" id="heroGraph" viewBox="0 0 560 400" role="img" aria-label="五要素关系图：人、Bot、项目、事、时间">
-      <line class="edge" data-a="human" data-b="bot" x1="280" y1="52" x2="88" y2="178"></line>
-      <line class="edge" data-a="bot" data-b="thing" x1="88" y1="178" x2="280" y2="318"></line>
-      <line class="edge" data-a="thing" data-b="project" x1="280" y1="318" x2="472" y2="178"></line>
-      <line class="edge" data-a="project" data-b="human" x1="472" y1="178" x2="280" y2="52"></line>
-      <line class="edge" data-a="time" data-b="bot" x1="280" y1="178" x2="88" y2="178"></line>
-      <line class="edge" data-a="time" data-b="human" x1="280" y1="178" x2="280" y2="52"></line>
-      <text class="edge-label" x="168" y="98">判断</text>
-      <text class="edge-label" x="160" y="266">执行</text>
-      <text class="edge-label" x="392" y="266">归属</text>
-      <text class="edge-label" x="382" y="98">台账接续</text>
-      <text class="edge-label" x="150" y="164">例程驱动</text>
-      <text class="edge-label" x="290" y="112">约束</text>
-      <a class="node" href="#el-human" data-node="human" aria-label="人：判断者">
-        <g><circle cx="280" cy="52" r="35" style="stroke:var(--c-human)"></circle>
-        <text x="280" y="50" font-size="19">人</text>
-        <text class="role" x="280" y="70">判断者</text></g>
-      </a>
-      <a class="node" href="#el-bot" data-node="bot" aria-label="Bot：执行者">
-        <g><circle cx="88" cy="178" r="35" style="stroke:var(--c-bot)"></circle>
-        <text x="88" y="176" font-size="17">Bot</text>
-        <text class="role" x="88" y="196">执行者</text></g>
-      </a>
-      <a class="node" href="#el-project" data-node="project" aria-label="项目：容器">
-        <g><circle cx="472" cy="178" r="35" style="stroke:var(--c-project)"></circle>
-        <text x="472" y="176" font-size="19">项目</text>
-        <text class="role" x="472" y="196">容器</text></g>
-      </a>
-      <a class="node" href="#el-thing" data-node="thing" aria-label="事：工作单元">
-        <g><circle cx="280" cy="318" r="35" style="stroke:var(--c-thing)"></circle>
-        <text x="280" y="316" font-size="19">事</text>
-        <text class="role" x="280" y="336">工作单元</text></g>
-      </a>
-      <a class="node" href="#el-time" data-node="time" aria-label="时间：节奏">
-        <g><circle cx="280" cy="178" r="31" style="stroke:var(--c-time)"></circle>
-        <text x="280" y="176" font-size="17">时间</text>
-        <text class="role" x="280" y="194">节奏</text></g>
-      </a>
+  <div class="sheet" role="img" aria-label="五要素关系图：时间居中，人、Bot、项目、事环绕，六条连线分别标注判断、执行、归属、台账接续、例程驱动、约束">
+    <span class="fig">FIG.02 · 协作图谱</span>
+    <span class="fig scale">比例 1:1 · 单位：一次判断</span>
+    <svg class="diagram" viewBox="0 0 900 520" aria-hidden="true">
+      <line class="dim" x1="60" y1="500" x2="840" y2="500"></line>
+      <text class="dim-lab" x="60" y="490">0</text>
+      <text class="dim-lab" x="820" y="490">24h</text>
+      <line class="edge" x1="450" y1="260" x2="180" y2="130"></line>
+      <line class="edge" x1="450" y1="260" x2="720" y2="130"></line>
+      <line class="edge" x1="450" y1="260" x2="180" y2="400"></line>
+      <line class="edge" x1="450" y1="260" x2="720" y2="400"></line>
+      <line class="edge" x1="180" y1="130" x2="720" y2="130"></line>
+      <line class="edge" x1="180" y1="400" x2="720" y2="400"></line>
+      <text class="edge-lab" x="285" y="180">判断</text>
+      <text class="edge-lab" x="585" y="180">执行</text>
+      <text class="edge-lab" x="285" y="345">归属</text>
+      <text class="edge-lab" x="555" y="345">台账接续</text>
+      <text class="edge-lab" x="415" y="110">例程驱动</text>
+      <text class="edge-lab" x="415" y="430">约束</text>
+      <a class="node human" href="#el-human"><circle cx="180" cy="130" r="58"></circle><text x="180" y="126">人</text><text class="role" x="180" y="148">定方向 · 做判断</text></a>
+      <a class="node" href="#el-bot"><circle cx="720" cy="130" r="58"></circle><text x="720" y="126">Bot</text><text class="role" x="720" y="148">一岗一责 · 干活留痕</text></a>
+      <a class="node" href="#el-project"><circle cx="180" cy="400" r="58"></circle><text x="180" y="396">项目</text><text class="role" x="180" y="418">容器 · 一个台账</text></a>
+      <a class="node" href="#el-thing"><circle cx="720" cy="400" r="58"></circle><text x="720" y="396">事</text><text class="role" x="720" y="418">工单 · 流动交接</text></a>
+      <a class="node" href="#el-time"><circle cx="450" cy="260" r="64"></circle><text x="450" y="256">时间</text><text class="role" x="450" y="278">节奏 · 例程心跳</text></a>
     </svg>
+  </div>
 
-    <a class="invite-bubble" href="https://grok.com/refer/bot?code=VNRKPA5R7CT5" target="_blank" rel="noopener" title="通过邀请链接注册，免费使用 2 周 Premium">
-      <span class="ib-tag">限时邀请</span>
-      <span class="ib-big">免费 2 周</span>
-      <span class="ib-mid">Premium 会员</span>
-      <span class="ib-cta">点我接受邀请</span>
-    </a>
+  <section class="el" id="el-human">
+    <div><h2 class="human"><span class="dot"></span>人</h2><p class="role">只干三件事</p></div>
+    <div class="body"><p>定方向、做判断、踩刹车。花钱、发消息、上线，永远人拍板。</p>
+    <dl><div><dt>规矩</dt><dd>高风险动作没有人点头，Bot 不动手。</dd></div>
+    <div><dt>实例</dt><dd>学校现场上线那一下，留在人手里；演示环境可以自动发。</dd></div></dl></div>
   </section>
 
-  <section class="el-sec" id="el-human">
-    <div class="el-rail">
-      <div class="el-dot" style="background:var(--c-human)"></div>
-      <h2>人</h2>
-      <p class="el-role">判断者</p>
-    </div>
-    <div class="el-body">
-      <p class="el-concept">人只干三件事：<b>定方向、做判断、踩刹车</b>。剩下的都交给机器人——但每一件交出去的事，都要先说清边界。</p>
-      <div class="verb-rows">
-        <div class="verb-row"><b>定方向</b><span>今年做什么、不做什么，先想清楚，再往下派活。</span></div>
-        <div class="verb-row"><b>做判断</b><span>证据和方案摆到面前，选哪个，人说了算。</span></div>
-        <div class="verb-row"><b>踩刹车</b><span>花钱、发消息、上线之前，最后一下由人来按。</span></div>
-      </div>
-      <div class="rule-block"><span class="rb-label">规矩</span>花钱、给真人发消息、生产上线，永远人拍板。机器人可以把一切都准备好，就是不能替你按下去。</div>
-      <p class="example-line"><b>例子：</b>上线守门机器人把测试结果和风险清单都备齐，只出证据；人看完点了确认，才发布。</p>
-    </div>
+  <section class="el" id="el-bot">
+    <div><h2><span class="dot"></span>Bot</h2><p class="role">一岗一责的执行者</p></div>
+    <div class="body"><p>有记忆、有例程、有权限边界，干活留痕，不自证、不越权。</p>
+    <dl><div><dt>规矩</dt><dd>一个 Bot 只领一种活；抢活靠租约拦，不靠自觉。</dd></div>
+    <div><dt>实例</dt><dd>巡检 Bot 只发现问题、不修；修，另派一个 Bot 单独领单。</dd></div></dl></div>
   </section>
 
-  <section class="el-sec" id="el-bot">
-    <div class="el-rail">
-      <div class="el-dot" style="background:var(--c-bot)"></div>
-      <h2>Bot</h2>
-      <p class="el-role">执行者</p>
-    </div>
-    <div class="el-body">
-      <p class="el-concept">Bot 是一岗一责的执行者：<b>有记忆、有例程、有权限边界，干活留痕</b>。它不自证清白，也不越权帮忙。</p>
-      <div class="spec-rows">
-        <div class="spec-row"><b>记忆</b><span>每次运行都带上的长期事实，记事靠记忆，不靠聊天记录。</span></div>
-        <div class="spec-row"><b>例程</b><span>按时间表自己醒来干活；没排进例程的事，就不会发生。</span></div>
-        <div class="spec-row"><b>权限</b><span>能读什么、能写什么、什么必须先问人，写死在岗位里。</span></div>
-        <div class="spec-row"><b>留痕</b><span>每次运行做了什么、改了什么，都有记录可查。</span></div>
-      </div>
-      <div class="rule-block"><span class="rb-label">规矩</span>不自证、不越权——巡检机器人只开单不修，修复机器人不自审、也不合并自己的代码。</div>
-      <p class="example-line"><b>例子：</b>验收机器人用一个全新的上下文当裁判，复跑全部检查，全绿了才放行合并。</p>
-    </div>
+  <section class="el" id="el-project">
+    <div><h2><span class="dot"></span>项目</h2><p class="role">容器</p></div>
+    <div class="body"><p>一个项目一个台账，Bot 和人都在同一个台账里接续，谁来都能接上。</p>
+    <dl><div><dt>规矩</dt><dd>创建、修改、调整都要登记在台账里，不靠口头对齐。</dd></div>
+    <div><dt>实例</dt><dd>多设备多渠道那套编制，8 个 Bot 共用一份台账。</dd></div></dl></div>
   </section>
 
-  <section class="el-sec" id="el-project">
-    <div class="el-rail">
-      <div class="el-dot" style="background:var(--c-project)"></div>
-      <h2>项目</h2>
-      <p class="el-role">容器</p>
-    </div>
-    <div class="el-body">
-      <p class="el-concept">项目是容器：<b>一个项目一个台账</b>，人和 Bot 都在同一个台账里工作。谁接手，先读台账，再动手。</p>
-      <div class="ledger-sample">
-        <div class="ls-title">项目台账卡（示例）</div>
-        <dl>
-          <div class="ls-row"><dt>状态</dt><dd><b>温热</b> · 14 天内有动静</dd></div>
-          <div class="ls-row"><dt>类别</dt><dd>客户项目</dd></div>
-          <div class="ls-row"><dt>接续点</dt><dd>等对方确认数据接口，下一步出对接清单</dd></div>
-          <div class="ls-row"><dt>上次登记</dt><dd>昨天 18:02 · 验收机器人</dd></div>
-        </dl>
-      </div>
-      <div class="rule-block"><span class="rb-label">规矩</span>项目卡必须写状态和接续点——那是写给下一个接手的人（或机器人）看的。</div>
-      <p class="example-line"><b>例子：</b>任何 agent 改了项目，先在台账里登记：改了什么、为什么、下一步在哪。</p>
-    </div>
+  <section class="el" id="el-thing">
+    <div><h2><span class="dot"></span>事</h2><p class="role">流动的工作单元</p></div>
+    <div class="body"><p>所有事都变成工单：有证据、有状态、有负责人、有完成标志。交接就是产品。</p>
+    <dl><div><dt>规矩</dt><dd>没证据的事不进台账；进了台账，就要有人或 Bot 认领。</dd></div>
+    <div><dt>实例</dt><dd>客户反馈先对售前承诺，再进工单，最后回预览给客户确认。</dd></div></dl></div>
   </section>
 
-  <section class="el-sec" id="el-thing">
-    <div class="el-rail">
-      <div class="el-dot" style="background:var(--c-thing)"></div>
-      <h2>事</h2>
-      <p class="el-role">流动的工作单元</p>
-    </div>
-    <div class="el-body">
-      <p class="el-concept">事是流动的工作单元。一切事都变成工单：<b>有证据、有状态、有负责人、有完成标志</b>，在人和 Bot 之间交接。</p>
-      <div class="flow-rows">
-        <div class="flow-row"><span class="f-num">1</span><b>客户一句话</b><span>在微信里指着页面提意见，还是闲聊的样子。</span></div>
-        <div class="flow-row"><span class="f-num">2</span><b>变更单</b><span>转成带截图、页面和期望结果的标准工单。</span></div>
-        <div class="flow-row"><span class="f-num">3</span><b>预览确认</b><span>改完先发预览给客户，点头才算数。</span></div>
-        <div class="flow-row"><span class="f-num">4</span><b>正式版</b><span>确认后才合并进正式版本，全程留痕。</span></div>
-      </div>
-      <div class="rule-block"><span class="rb-label">规矩</span>没有工单的事不存在；交接就是产品——交出去的东西，要让接的人能直接干。</div>
-      <p class="example-line"><b>例子：</b>一句「这个列表能不能按拼音搜」，进来是闲聊，出去是一张能排期的变更单。</p>
-    </div>
+  <section class="el" id="el-time">
+    <div><h2><span class="dot"></span>时间</h2><p class="role">节奏</p></div>
+    <div class="body"><p>例程是 Bot 的心跳，人的时间只花在判断上，睡眠是底线。</p>
+    <dl><div><dt>规矩</dt><dd>夜间只跑本地队列，不烧 API；晨报之前，夜里的活要先对完账。</dd></div>
+    <div><dt>实例</dt><dd>晨报、巡检、夜间生成，三条例程每天同一时间跑。</dd></div></dl></div>
   </section>
 
-  <section class="el-sec" id="el-time">
-    <div class="el-rail">
-      <div class="el-dot" style="background:var(--c-time)"></div>
-      <h2>时间</h2>
-      <p class="el-role">节奏</p>
+  <div class="timeline">
+    <p class="fig">FIG.03 · 一日时间线</p>
+    <h2>一天里，人、Bot、事怎么流转</h2>
+    <div class="tl">
+      <div><time>08:00</time><b>晨报</b><span>Bot 汇总夜里结果，人只看结论和异常。</span></div>
+      <div><time>白天</time><b>领活</b><span>事进台账，Bot 按租约领，人只做判断和拍板。</span></div>
+      <div><time>傍晚</time><b>验收</b><span>新上下文裁判，过了才进正式版。</span></div>
+      <div><time>夜间</time><b>夜跑</b><span>本地生成队列跑起来，人睡觉。</span></div>
     </div>
-    <div class="el-body">
-      <p class="el-concept">时间是节奏。例程是 Bot 的心跳：晨报、巡检、夜间队列，各按各的表走；领活带租约，防两个节点抢同一件活。</p>
-      <div class="routine-rows">
-        <div class="routine-row"><span class="r-time">07:30</span><b>晨报</b><span>昨夜产出、失败项、待批事项，拼成一份发到手机。</span></div>
-        <div class="routine-row"><span class="r-time">每小时</span><b>巡检增量</b><span>新消息、新提交、新告警，扫一遍，有事开单。</span></div>
-        <div class="routine-row"><span class="r-time">23:00</span><b>夜间队列</b><span>全量巡检、批量生成、长任务，趁人睡觉跑完。</span></div>
-      </div>
-      <div class="rule-block"><span class="rb-label">规矩</span>人的时间只花在判断上。机器的时间表排满，人的日程留白——睡眠是底线。</div>
-      <p class="example-line"><b>例子：</b>23:00 队列开工，人睡觉，节点干活；第二天 07:30，晨报已经在手机里了。</p>
-    </div>
-  </section>
+  </div>
 
-  <section>
-    <div class="home-sec-head">
-      <h2>一天怎么转</h2>
-      <p>把五要素放进真实的一天：人只出现在需要判断的点上，其余时间，事在台账里自己流动。</p>
-    </div>
-    <div class="timeline">
-      <div class="tl-row"><span class="tl-time">07:30</span><div class="tl-main"><b>晨报到飞书</b><span>昨夜巡检开了 3 张单、生成队列完成 12 条、1 项待批；人花 5 分钟批完待批项。</span></div></div>
-      <div class="tl-row"><span class="tl-time">09:00</span><div class="tl-main"><b>客户变更单进队列</b><span>微信里两处页面修改被转成变更单，总管派给修复机器人。</span></div></div>
-      <div class="tl-row"><span class="tl-time">11:30</span><div class="tl-main"><b>验收全绿，演示环境更新</b><span>修复完成，门禁全绿，演示环境自动更新；预览链接经人审后发回客户。</span></div></div>
-      <div class="tl-row"><span class="tl-time">15:00</span><div class="tl-main"><b>证据清单交回</b><span>文档分析机器人交回一批带锚点的证据清单，专家只看清单复核，不用通读原文。</span></div></div>
-      <div class="tl-row"><span class="tl-time">18:00</span><div class="tl-main"><b>当日汇总</b><span>总管出汇总：谁在等谁、哪单超期，一目了然。</span></div></div>
-      <div class="tl-row"><span class="tl-time">23:00</span><div class="tl-main"><b>夜间队列开工</b><span>全量巡检、批量生成、长文本开跑。人睡觉，节点干活。</span></div></div>
-    </div>
-  </section>
-
-  <section>
-    <div class="home-sec-head">
-      <h2>从这里往下走</h2>
-    </div>
-    <div class="ledger-rows">
-      <a class="ledger-row" href="learn.html">
-        <span class="lr-mark" style="color:var(--c-human)">学</span>
-        <span class="lr-main"><b>入门</b><span>从零开始，13 张卡顺读一遍，搞懂机器人、记忆、例程和权限。</span></span>
-        <span class="lr-side">13 张卡 · 术语 · 定价</span>
-      </a>
-      <a class="ledger-row" href="atlas.html">
-        <span class="lr-mark" style="color:var(--c-bot)">编</span>
-        <span class="lr-main"><b>图谱与编制</b><span>225 个节点的关系图谱，加上按职业分的 9 种团队编制。</span></span>
-        <span class="lr-side">图谱 · 团队编制</span>
-      </a>
-      <a class="ledger-row" href="cases.html">
-        <span class="lr-mark" style="color:var(--c-thing)">例</span>
-        <span class="lr-main"><b>实战样例</b><span>一个人的多设备、多 IM、多渠道编制，照着就能搭一套自己的。</span></span>
-        <span class="lr-side">长文 · 含落地顺序</span>
-      </a>
-    </div>
-  </section>
-
+  <div class="dest">
+    <p class="fig">FIG.04 · 去处索引</p>
+    <h2>三个去处</h2>
+    <a href="learn.html"><span class="k">学</span><b>Grok Bot 是什么，怎么上手</b><span>入门 13 卡 · 术语 · 定价</span></a>
+    <a href="atlas.html"><span class="k">编</span><b>机器人怎么编成一支队伍</b><span>知识图谱 · 55 官方 + 36 社区 · 9 种编制</span></a>
+    <a href="rules.html"><span class="k">法</span><b>协作的规矩是什么</b><span>模式 12 条 · 提示词 18 + 提示包</span></a>
+    <a href="cases.html"><span class="k">例</span><b>真有人这么干吗</b><span>多设备多 IM 多渠道实战样例</span></a>
+    <a href="lab.html"><span class="k">练</span><b>现在就做一个</b><span>演练场：一句话岗位描述 → 第一个 Bot</span></a>
+    <a href="agent.html"><span class="k">包</span><b>让你的 Agent 帮你搭</b><span>搭建包：一键复制，发给你的 Agent 照着干</span></a>
+  </div>
 </main>
 
-<footer class="site-foot">
-  <div class="wrap">
-    <p>非官方中文站。内容素材来自 x.ai 官方指南，原站 grokbotguide.dev（作者 @AnatoliKopadze），本站为学习交流用途，不代表 xAI 或原站作者。</p>
-    <p><a href="https://grok.com/refer/bot?code=VNRKPA5R7CT5" target="_blank" rel="noopener">通过邀请链接注册 Grok，免费使用 2 周 Premium 会员</a> · <a href="sources.html">来源与关于本站</a></p>
-  </div>
-</footer>
+<a class="invite" href="https://grok.com/refer/bot?code=VNRKPA5R7CT5"><span>免费 2 周</span><b>Premium 会员</b><span>点我接受邀请</span></a>
 
-<script>
-(function () {
-  var svg = document.getElementById("heroGraph");
-  if (!svg) return;
-  svg.querySelectorAll(".node").forEach(function (n) {
-    n.addEventListener("mouseenter", function () { svg.dataset.active = n.dataset.node; });
-    n.addEventListener("mouseleave", function () { svg.removeAttribute("data-active"); });
-    n.addEventListener("focus", function () { svg.dataset.active = n.dataset.node; });
-    n.addEventListener("blur", function () { svg.removeAttribute("data-active"); });
-  });
-})();
-</script>
+<footer><div class="wrap">
+  <p class="fig">FIG.05 · 色板对照（验色用）</p>
+  <div class="swatches">
+    <span class="sw"><i style="background:#14306B"></i>#14306B 图纸蓝</span>
+    <span class="sw"><i style="background:#0C2149"></i>#0C2149 深蓝</span>
+    <span class="sw"><i style="background:#F2F5FB"></i>#F2F5FB 图纸白</span>
+    <span class="sw"><i style="background:#FFC400"></i>#FFC400 信号黄</span>
+  </div>
+  <p>非官方中文站，内容来源 x.ai 官方指南与 grokbotguide.dev（作者 @AnatoliKopadze），为学习交流用途。给 Agent 的搭建包在 <a href="agent.html">agent.html</a>，纯文本版 <a href="agent-pack.txt">agent-pack.txt</a> 可直接发给 Agent 读取。</p>
+</div></footer>
 </body>
 </html>

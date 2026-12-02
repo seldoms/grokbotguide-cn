@@ -349,6 +349,12 @@
         ${n.sourceUrl ? `<a class="text-link" href="${n.sourceUrl}" target="_blank" rel="noopener">来源 ↗</a>` : ""}
       </div><pre class="code" id="promptCode">${esc(n.code)}</pre>`;
     }
+    if (!n.code && (n.kind === "bot" || n.kind === "prompt" || n.kind === "pack")) {
+      h += `<div class="actions">
+        <button class="btn-black" data-copy="starter">复制起手提示词</button>
+        <span class="sec-body" style="color:var(--muted);font-size:13px">本站按目录信息生成的起手式，粘贴进 Grok 再改</span>
+      </div>`;
+    }
     if (n.pending) {
       h += n.kind === "pattern"
         ? `<div class="pending-note">简介，待补全。原站有完整正文，后续版本补齐。</div>`
@@ -476,8 +482,14 @@
       let text = "";
       if (copier.dataset.copy === "code" && n && n.code) text = n.code;
       if (copier.dataset.copy === "memories" && n && n.memories) text = n.memories.join("\n");
+      if (copier.dataset.copy === "starter" && n) {
+        text = "你是一个「" + n.title + "」机器人。你的唯一工作是：" + (n.desc || n.meta || "") + "\n";
+        if (n.memories && n.memories.length) text += "记忆：\n" + n.memories.map((m) => "- " + m).join("\n") + "\n";
+        if (n.routines && n.routines.length) text += "例程：\n" + n.routines.map((r) => "- " + r.name + "：" + r.note).join("\n") + "\n";
+        text += "禁区：不经我确认，不发送任何消息、不花一分钱、不删任何东西。\n没有变化时保持沉默；有结果时用大白话简短汇报，先说最重要的。";
+      }
       if (text && navigator.clipboard) {
-        navigator.clipboard.writeText(text).then(() => { copier.textContent = "已复制 ✓"; setTimeout(() => { copier.textContent = copier.dataset.copy === "code" ? "复制提示词" : "复制记忆"; }, 1600); });
+        navigator.clipboard.writeText(text).then(() => { const old = copier.textContent; copier.textContent = "已复制 ✓"; setTimeout(() => { copier.textContent = old; }, 1600); });
       }
       return;
     }

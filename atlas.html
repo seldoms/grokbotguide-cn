@@ -10,7 +10,7 @@
 <body>
 
 <header class="site-nav">
-  <a class="brand" href="index.html"><span class="bmark" aria-hidden="true"></span>Grok Bot OS 中文版</a>
+  <a class="brand" href="index.html"><span class="bmark" aria-hidden="true"></span>Grok Bot 指南中文版</a>
   <nav aria-label="栏目">
     <a href="index.html">首页</a>
     <a href="learn.html">入门</a>
@@ -19,6 +19,7 @@
     <a href="cases.html">样例</a>
     <a href="lab.html">演练</a>
     <a href="sources.html">来源</a>
+    <a href="agent.html">搭建包</a>
   </nav>
   <a class="nav-invite" href="https://grok.com/refer/bot?code=VNRKPA5R7CT5" target="_blank" rel="noopener">领 2 周 Premium</a>
 </header>
@@ -93,8 +94,8 @@
 /* 适配层：把图谱分类色换成新体系的降饱和色，再交给 app.js 渲染 */
 (function () {
   var muted = {
-    start: "#AE8F3E", bots: "#7C97AE", community: "#C07B58", apps: "#98917F",
-    prompts: "#9787B5", patterns: "#82A37E", sources: "#6FA3A0"
+    start: "#E3B93E", bots: "#9DB8D2", community: "#E09A78", apps: "#B9B2A0",
+    prompts: "#BCAEDD", patterns: "#A5C49E", sources: "#93C7C2"
   };
   Object.keys(muted).forEach(function (k) { if (CATS[k]) CATS[k].color = muted[k]; });
   SITE_META.entries.forEach(function (e) { if (muted[e.cat]) e.color = muted[e.cat]; });
