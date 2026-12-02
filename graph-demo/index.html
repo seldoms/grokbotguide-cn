@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>图谱动态演示 — Sigma + ForceAtlas2（原型）</title>
+<style>
+  :root{ --blue:#14306B; --deep:#0C2149; --paper:#F2F5FB; --line:rgba(255,255,255,.3);
+    --muted:rgba(242,245,251,.6); --signal:#FFC400;
+    --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace; }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{ background:var(--blue); color:var(--paper); font-family:var(--sans); display:flex; flex-direction:column;
+    background-image:linear-gradient(rgba(255,255,255,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.13) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+    background-size:120px 120px,120px 120px,24px 24px,24px 24px; }
+  header{ display:flex; align-items:center; gap:14px; flex-wrap:wrap; padding:12px 18px; border-bottom:1px solid var(--line); }
+  header b{ font-size:16px; }
+  header .fig{ font-family:var(--mono); font-size:12px; color:var(--muted); letter-spacing:.06em; }
+  .tools{ margin-left:auto; display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  button{ background:none; border:1px solid var(--line); color:var(--paper); border-radius:2px; padding:7px 13px; font-size:13.5px; cursor:pointer; font-family:inherit; }
+  button:hover{ border-color:var(--signal); color:var(--signal); }
+  button.primary{ background:var(--paper); color:var(--deep); border-color:var(--paper); font-weight:600; }
+  button.primary:hover{ background:var(--signal); border-color:var(--signal); color:var(--deep); }
+  input{ background:var(--deep); border:1px solid var(--line); color:var(--paper); border-radius:2px; padding:7px 10px; font-size:13.5px; width:190px; font-family:inherit; }
+  input:focus{ outline:none; border-color:var(--signal); }
+  #stage{ position:relative; flex:1; min-height:0; }
+  #sigma{ position:absolute; inset:0; }
+  #info{ position:absolute; left:16px; bottom:16px; max-width:340px; background:rgba(12,33,73,.92); border:1px solid var(--line);
+    padding:12px 15px; font-size:13.5px; line-height:1.6; display:none; }
+  #info b{ font-size:15px; }
+  #info .k{ font-family:var(--mono); font-size:11px; color:var(--signal); display:block; margin-bottom:2px; }
+  #info p{ margin:4px 0 0; color:var(--muted); }
+  #hint{ position:absolute; right:16px; bottom:16px; font-size:12px; color:var(--muted); font-family:var(--mono); }
+  #status{ font-family:var(--mono); font-size:12px; color:var(--signal); }
+</style>
+</head>
+<body>
+<header>
+  <b>图谱动态演示</b>
+  <span class="fig">SIGMA.JS + GRAPHOLOGY + FORCEATLAS2 · 本站真实数据 225 节点</span>
+  <span id="status"></span>
+  <div class="tools">
+    <input id="q" type="text" placeholder="搜节点名，回车飞过去">
+    <button id="replay" type="button">重播布局生长</button>
+    <button id="tour" class="primary" type="button">导览飞行</button>
+    <button id="reset" type="button">回到全图</button>
+  </div>
+</header>
+<div id="stage">
+  <div id="sigma"></div>
+  <div id="info"></div>
+  <div id="hint">悬停看邻里 · 点击飞行 · 拖动节点 · 滚轮缩放</div>
+</div>
+
+<script src="../data.js"></script>
+<script type="importmap">
+{ "imports": {
+  "sigma": "https://cdn.jsdelivr.net/npm/sigma@3.0.1/+esm",
+  "graphology": "https://cdn.jsdelivr.net/npm/graphology@0.26.0/+esm",
+  "graphology-layout-forceatlas2": "https://cdn.jsdelivr.net/npm/graphology-layout-forceatlas2@0.10.1/+esm"
+} }
+</script>
+<script type="module">
+import Graph from "graphology";
+import Sigma from "sigma";
+import forceAtlas2 from "graphology-layout-forceatlas2";
+
+const COLORS = { start:"#E3B93E", bots:"#9DB8D2", community:"#E09A78", apps:"#B9B2A0",
+  prompts:"#BCAEDD", patterns:"#A5C49E", sources:"#93C7C2", os:"#F2F5FB" };
+const byId = (id) => NODE_BY_ID[id];
+const graph = new Graph();
+const nodes = NODES.filter((n) => !n.hidden);
+
+/* 边：与现站 app.js 同一口径（枢纽→成员、related、分组） */
+const edgeSet = new Set();
+function addEdge(a, b) {
+  if (!byId(a) || !byId(b) || a === b) return;
+  const k = a < b ? a + "|" + b : b + "|" + a;
+  if (edgeSet.has(k)) return;
+  edgeSet.add(k);
+  graph.addEdge(a, b, { size: 1, color: "rgba(242,245,251,0.20)" });
+}
+nodes.forEach((n) => {
+  graph.addNode(n.id, {
+    label: n.title, cat: n.cat, kind: n.kind,
+    color: COLORS[n.cat] || "#F2F5FB",
+    x: Math.random() * 1000, y: Math.random() * 1000, size: 5
+  });
+});
+for (const key of Object.keys(HUB_INFO)) addEdge("hub-os", HUB_INFO[key].id);
+nodes.forEach((n) => {
+  if (n.kind === "hub" || n.id === "hub-os") return;
+  if (n.kind === "group") { addEdge("hub-bots", n.id); return; }
+  const hubId = HUB_INFO[n.cat] ? HUB_INFO[n.cat].id : null;
+  if (hubId) addEdge(hubId, n.id);
+  (n.related || []).forEach((r) => addEdge(n.id, r));
+  if (n.group) addEdge(n.group, n.id);
+});
+/* 节点大小按连接度，枢纽最大 */
+graph.forEachNode((id) => {
+  const deg = graph.degree(id);
+  const n = byId(id);
+  let s = 3.5 + Math.sqrt(deg) * 1.9;
+  if (n.kind === "hub") s = 13; if (id === "hub-os") s = 16;
+  graph.setNodeAttribute(id, "size", s);
+  graph.setNodeAttribute(id, "baseSize", s);
+});
+
+const status = document.getElementById("status");
+const FA2_SETTINGS = { barnesHutOptimize: true, scalingRatio: 42, gravity: 0.55,
+  slowDown: 6, edgeWeightInfluence: 0.7, adjustSizes: true };
+let animating = false;
+function runLayout(frames) {
+  if (animating) return;
+  animating = true;
+  status.textContent = "布局生长中…";
+  let f = 0;
+  (function step() {
+    forceAtlas2.assign(graph, { iterations: 7, settings: FA2_SETTINGS });
+    f++;
+    if (f < frames) requestAnimationFrame(step);
+    else { animating = false; status.textContent = ""; }
+  })();
+}
+
+const renderer = new Sigma(graph, document.getElementById("sigma"), {
+  labelColor: { color: "#F2F5FB" },
+  labelSize: 13,
+  labelDensity: 0.9,
+  labelRenderedSizeThreshold: 7,
+  edgeLabelSize: 10,
+  defaultEdgeColor: "rgba(242,245,251,0.20)",
+  stagePadding: 40
+});
+
+/* 悬停：只留邻里，其余变淡 */
+let hovered = null, hoverNeighbors = null;
+renderer.setSetting("nodeReducer", (node, data) => {
+  const res = { ...data };
+  if (hovered && node !== hovered && !(hoverNeighbors && hoverNeighbors.has(node))) {
+    res.color = "rgba(242,245,251,0.14)"; res.label = "";
+  }
+  if (node === hovered) { res.highlighted = true; res.size = (data.baseSize || data.size) * 1.25; }
+  return res;
+});
+renderer.setSetting("edgeReducer", (edge, data) => {
+  const res = { ...data };
+  if (hovered) {
+    const [s, t] = graph.extremities(edge);
+    if (s !== hovered && t !== hovered) res.hidden = true;
+    else res.color = "rgba(255,196,0,0.75)";
+  }
+  return res;
+});
+renderer.on("enterNode", (e) => {
+  hovered = e.node;
+  hoverNeighbors = new Set(graph.neighbors(e.node));
+  document.body.style.cursor = "pointer";
+  renderer.refresh();
+});
+renderer.on("leaveNode", () => { hovered = null; hoverNeighbors = null; document.body.style.cursor = ""; renderer.refresh(); });
+
+/* 点击：相机飞过去 + 信息卡 */
+const info = document.getElementById("info");
+function flyTo(id, ratio) {
+  const n = byId(id); if (!n) return;
+  const pos = renderer.getNodeDisplayData(id);
+  const cam = renderer.getCamera();
+  const target = renderer.viewportToGraph(pos);
+  cam.animate({ x: target.x, y: target.y, ratio: ratio || 0.32, angle: 0 }, { duration: 1100, easing: "quadraticInOut" });
+  info.style.display = "block";
+  info.innerHTML = "<span class='k'>" + (n.cat || "") + " · " + (n.kind || "") + "</span><b>" +
+    n.title + "</b><p>" + (n.desc || n.meta || "（详情在正式站的图谱面板里）") + "</p>";
+}
+renderer.on("clickNode", (e) => flyTo(e.node));
+
+/* 拖动节点 */
+let dragged = null;
+renderer.on("downNode", (e) => {
+  dragged = e.node;
+  graph.setNodeAttribute(dragged, "highlighted", true);
+  renderer.getCamera().disable();
+});
+renderer.getMouseCaptor().on("mousemovebody", (e) => {
+  if (!dragged) return;
+  const pos = renderer.viewportToGraph(e);
+  graph.setNodeAttributes(dragged, { x: pos.x, y: pos.y });
+});
+renderer.getMouseCaptor().on("mouseup", () => {
+  if (dragged) graph.removeNodeAttribute(dragged, "highlighted");
+  dragged = null;
+  renderer.getCamera().enable();
+});
+
+/* 工具条 */
+document.getElementById("reset").addEventListener("click", () => {
+  renderer.getCamera().animate({ x: 0.5, y: 0.5, ratio: 1, angle: 0 }, { duration: 800 });
+  info.style.display = "none";
+});
+document.getElementById("replay").addEventListener("click", () => {
+  graph.forEachNode((id) => graph.setNodeAttributes(id, { x: Math.random() * 1000, y: Math.random() * 1000 }));
+  renderer.getCamera().animate({ x: 0.5, y: 0.5, ratio: 1, angle: 0 }, { duration: 500 });
+  runLayout(46);
+});
+document.getElementById("q").addEventListener("keydown", (e) => {
+  if (e.key !== "Enter") return;
+  const q = e.target.value.trim(); if (!q) return;
+  const hit = nodes.find((n) => n.title && n.title.includes(q));
+  if (hit) flyTo(hit.id);
+});
+let touring = false;
+document.getElementById("tour").addEventListener("click", async () => {
+  if (touring) return; touring = true;
+  const stops = ["hub-os", ...Object.keys(HUB_INFO).map((k) => HUB_INFO[k].id)];
+  for (const id of stops) {
+    flyTo(id, 0.42);
+    await new Promise((r) => setTimeout(r, 2100));
+  }
+  document.getElementById("reset").click();
+  touring = false;
+});
+
+/* 开场：从随机散点生长成图 */
+runLayout(46);
+</script>
+</body>
+</html>
