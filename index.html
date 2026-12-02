@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grok Bot OS 中文版 — 15 分钟搞懂 Grok Bot 和 AI 智能体</title>
+<meta name="description" content="非官方中文复刻：整本 Grok Bot 手册，一张知识图谱看完。入门 13 张卡、55 个官方机器人、18 个官方提示词、12 个模式。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <button class="pill brand" id="brandBtn"><span class="dot">▮▮</span><span id="brandName">Grok Bot OS 中文版</span></button>
+  <button class="pill" id="contentsBtn">目录</button>
+  <button class="pill" id="buildBtn">做一个机器人</button>
+  <button class="pill" id="teamsBtn">团队</button>
+  <div class="nav-right">
+    <div class="search-wrap">
+      <input id="searchInput" type="text" placeholder="搜索机器人、提示词、应用…" autocomplete="off">
+      <span class="kbd">/</span>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+    <span class="pill" id="clockPill" title="导览时长">15:00</span>
+    <button class="pill icon-btn" id="themeBtn" title="深色 / 浅色切换">◐</button>
+  </div>
+</header>
+
+<main>
+  <aside class="left" id="leftCol">
+    <p class="eyebrow" id="eyebrow"></p>
+    <h1 id="mainTitle"></h1>
+    <p class="intro" id="mainIntro"></p>
+    <p class="sub" id="mainSub"></p>
+    <div id="entryCards"></div>
+    <div class="stats" id="statsRow"></div>
+    <button class="btn-black" id="tourBtn">▶ 开始 15 分钟导览</button>
+  </aside>
+
+  <section class="graph" id="graphSection">
+    <canvas id="graphCanvas"></canvas>
+    <div class="graph-hint">拖动平移 · 滚轮缩放 · 点气泡看详情</div>
+    <div class="legend" id="legend"></div>
+    <button class="legend-reset" id="resetView" title="重置视图">↺</button>
+  </section>
+
+  <aside class="detail" id="detailPanel"></aside>
+</main>
+
+<footer>
+  <span id="footerText"></span>
+  <span class="spacer"></span>
+  <button class="about-link" id="aboutBtn">关于本站</button>
+  <span>原站：grokbotguide.dev</span>
+</footer>
+
+<div class="modal-back" id="contentsModal">
+  <div class="modal contents">
+    <div class="m-head"><h2>目录</h2><span class="spacer"></span><button class="round-btn" data-close="contentsModal">×</button></div>
+    <div class="contents-cols" id="contentsCols"></div>
+  </div>
+</div>
+
+<div class="modal-back" id="aboutModal">
+  <div class="modal about">
+    <div class="m-head"><h2>关于本站</h2><span class="spacer"></span><button class="round-btn" data-close="aboutModal">×</button></div>
+    <div id="aboutBody"></div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
