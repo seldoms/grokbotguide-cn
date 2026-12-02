@@ -8,127 +8,23 @@
   字体：只用系统无衬线 + 等宽（图号/尺寸标注用），不用衬线标题。
   动效：只有一次入场（线条描画），其余全是人触发的交互；尊重 prefers-reduced-motion。
 -->
-<style>
-  :root{
-    --blue:#14306B; --deep:#0C2149; --paper:#F2F5FB;
-    --line:rgba(255,255,255,.16); --line-strong:rgba(255,255,255,.55);
-    --muted:rgba(242,245,251,.62); --signal:#FFC400; --signal-ink:#0C2149;
-    --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
-    --mono:ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,monospace;
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{
-    margin:0;background:var(--blue);color:var(--paper);
-    font-family:var(--sans);font-size:16px;line-height:1.65;
-    background-image:
-      linear-gradient(var(--line) 1px,transparent 1px),
-      linear-gradient(90deg,var(--line) 1px,transparent 1px),
-      linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),
-      linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
-    background-size:120px 120px,120px 120px,24px 24px,24px 24px;
-    -webkit-font-smoothing:antialiased;
-  }
-  a{color:var(--paper)}
-  :focus-visible{outline:3px solid var(--signal);outline-offset:3px}
-  ::selection{background:var(--signal);color:var(--signal-ink)}
-  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
-  .fig{font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--muted)}
-  /* 顶栏：细线 + 图号，不做胶囊按钮 */
-  header.top{border-bottom:1px solid var(--line-strong)}
-  header.top .wrap{display:flex;align-items:baseline;gap:20px;padding:14px 24px;flex-wrap:wrap}
-  .brand{font-size:17px;font-weight:700;text-decoration:none}
-  .brand b{color:var(--signal)}
-  header.top nav{display:flex;gap:18px;margin-left:auto;flex-wrap:wrap}
-  header.top nav a{font-size:14px;color:var(--muted);text-decoration:none;border-bottom:1px solid transparent}
-  header.top nav a:hover{color:var(--paper);border-bottom-color:var(--paper)}
-  /* 命题 */
-  .hero{padding:64px 0 8px}
-  .hero h1{font-size:44px;line-height:1.25;margin:14px 0 18px;max-width:22em;letter-spacing:-.01em}
-  .hero h1 .u{border-bottom:4px solid var(--signal)}
-  .hero .answer{font-size:19px;line-height:1.7;max-width:38em;margin:0 0 10px}
-  .hero .answer b{color:var(--signal)}
-  .hero p.sub{color:var(--muted);max-width:40em;margin:0}
-  /* 图谱：SVG 工程图，时间居中，人是唯一的黄色节点 */
-  .sheet{margin:36px 0 8px;border:1px solid var(--line-strong);position:relative}
-  .sheet .fig{position:absolute;top:10px;left:12px}
-  .sheet .scale{position:absolute;top:10px;right:12px}
-  svg.diagram{display:block;width:100%;height:auto}
-  svg.diagram .edge{stroke:var(--line-strong);stroke-width:1.2;fill:none}
-  svg.diagram .edge-lab{font-family:var(--mono);font-size:11px;fill:var(--muted)}
-  svg.diagram .node circle{fill:var(--blue);stroke:var(--paper);stroke-width:1.6}
-  svg.diagram .node text{fill:var(--paper);text-anchor:middle;font-size:19px;font-weight:700}
-  svg.diagram .node .role{font-size:11px;font-weight:400;fill:var(--muted)}
-  svg.diagram .node.human circle{fill:var(--signal);stroke:var(--signal)}
-  svg.diagram .node.human text{fill:var(--signal-ink)}
-  svg.diagram .node.human .role{fill:var(--signal-ink)}
-  svg.diagram a.node:hover circle,svg.diagram a.node:focus circle{stroke-width:3}
-  svg.diagram .dim{stroke:var(--muted);stroke-width:.8;stroke-dasharray:3 3;fill:none}
-  svg.diagram .dim-lab{font-family:var(--mono);font-size:10px;fill:var(--muted)}
-  @keyframes draw{from{stroke-dashoffset:1400}to{stroke-dashoffset:0}}
-  svg.diagram .edge{stroke-dasharray:1400;animation:draw 1.2s ease-out both}
-  @media (prefers-reduced-motion:reduce){svg.diagram .edge{animation:none;stroke-dasharray:none}}
-  /* 五要素：每节一条横线分隔，左名右内容；不用卡片阵列 */
-  section.el{border-top:1px solid var(--line-strong);padding:34px 0 30px;display:grid;grid-template-columns:200px 1fr;gap:28px}
-  section.el h2{font-size:26px;margin:0 0 6px}
-  section.el h2 .dot{display:inline-block;width:12px;height:12px;border-radius:50%;border:2px solid var(--paper);margin-right:10px;vertical-align:2px}
-  section.el h2.human .dot{background:var(--signal);border-color:var(--signal)}
-  section.el .role{color:var(--muted);font-size:14px;margin:0}
-  section.el .body p{margin:0 0 12px;max-width:42em}
-  section.el dl{margin:14px 0 0;max-width:42em;border-top:1px solid var(--line-strong)}
-  section.el dl div{display:grid;grid-template-columns:84px 1fr;gap:14px;padding:9px 0;border-bottom:1px solid var(--line)}
-  section.el dt{font-family:var(--mono);font-size:12px;color:var(--muted);padding-top:3px}
-  section.el dd{margin:0}
-  /* 时间线：横向刻度 */
-  .timeline{border-top:1px solid var(--line-strong);padding:34px 0}
-  .timeline h2{font-size:26px;margin:0 0 18px}
-  .tl{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line-strong)}
-  .tl div{padding:14px 16px 0 0;border-right:1px solid var(--line)}
-  .tl div:last-child{border-right:0}
-  .tl time{font-family:var(--mono);font-size:13px;color:var(--signal)}
-  .tl b{display:block;margin:6px 0 4px}
-  .tl span{color:var(--muted);font-size:14px}
-  /* 去处：索引列表行，不是卡片 */
-  .dest{border-top:1px solid var(--line-strong);padding:34px 0 10px}
-  .dest h2{font-size:26px;margin:0 0 8px}
-  .dest a{display:grid;grid-template-columns:64px 1fr auto;gap:16px;padding:15px 2px;border-bottom:1px solid var(--line);text-decoration:none;align-items:baseline}
-  .dest a:hover{background:rgba(255,255,255,.05)}
-  .dest .k{font-family:var(--mono);font-size:12px;color:var(--muted)}
-  .dest b{font-size:17px}
-  .dest span{color:var(--muted);font-size:14px}
-  /* 邀请气泡：全站唯一的黄色圆 */
-  .invite{position:fixed;right:22px;bottom:22px;z-index:10;width:112px;height:112px;border-radius:50%;
-    background:var(--signal);color:var(--signal-ink);display:flex;flex-direction:column;align-items:center;justify-content:center;
-    text-align:center;text-decoration:none;font-size:12px;line-height:1.35;box-shadow:0 0 0 6px rgba(255,196,0,.18)}
-  .invite b{font-size:16px}
-  /* 页脚：色板对照，验色用 */
-  footer{border-top:1px solid var(--line-strong);margin-top:44px;padding:22px 0 40px;color:var(--muted);font-size:13.5px}
-  footer .swatches{display:flex;gap:18px;flex-wrap:wrap;margin:10px 0}
-  footer .sw{display:flex;align-items:center;gap:7px;font-family:var(--mono);font-size:12px;color:var(--paper)}
-  footer .sw i{display:inline-block;width:16px;height:16px;border:1px solid var(--line-strong)}
-  @media (max-width:720px){
-    .hero h1{font-size:32px}
-    section.el{grid-template-columns:1fr;gap:8px}
-    .tl{grid-template-columns:1fr 1fr}
-    .tl div{padding-bottom:14px}
-    .invite{width:92px;height:92px;right:14px;bottom:14px}
-  }
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
-<body>
-<header class="top"><div class="wrap">
-  <a class="brand" href="index.html"><b>■</b> Grok Bot 指南中文版</a>
-  <span class="fig">FIG.00 · 首页 / 总图</span>
-  <nav>
-    <a href="learn.html">学</a>
-    <a href="atlas.html">编</a>
-    <a href="rules.html">法</a>
-    <a href="cases.html">例</a>
-    <a href="lab.html">练</a>
-    <a href="sources.html">源</a>
+<body class="home">
+<header class="site-nav">
+  <a class="brand" href="index.html"><span class="bmark" aria-hidden="true"></span>Grok Bot 指南中文版</a>
+  <nav aria-label="栏目">
+    <a href="index.html" class="on" aria-current="page">首页</a>
+    <a href="learn.html">入门</a>
+    <a href="atlas.html">编制</a>
+    <a href="rules.html">规矩</a>
+    <a href="cases.html">样例</a>
+    <a href="lab.html">演练</a>
+    <a href="sources.html">来源</a>
     <a href="agent.html">搭建包</a>
   </nav>
-</div></header>
+  <a class="nav-invite" href="https://grok.com/refer/bot?code=VNRKPA5R7CT5" target="_blank" rel="noopener">领 2 周 Premium</a>
+</header>
 
 <main class="wrap">
   <div class="hero">
