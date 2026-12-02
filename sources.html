@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>源 · 来源与关于本站 — Grok Bot OS 中文版</title>
+<meta name="description" content="本站内容依据的 x.ai 官方指南与页面清单，以及关于本站的说明：非官方中文站、计数口径、内容完整度。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-nav">
+  <a class="brand" href="index.html"><span class="bmark" aria-hidden="true"></span>Grok Bot OS 中文版</a>
+  <nav aria-label="栏目">
+    <a href="index.html">首页</a>
+    <a href="learn.html">入门</a>
+    <a href="atlas.html">编制</a>
+    <a href="rules.html">规矩</a>
+    <a href="cases.html">样例</a>
+    <a href="lab.html">演练</a>
+    <a href="sources.html" class="on" aria-current="page">来源</a>
+  </nav>
+  <a class="nav-invite" href="https://grok.com/refer/bot?code=VNRKPA5R7CT5" target="_blank" rel="noopener">领 2 周 Premium</a>
+</header>
+
+<main class="wrap">
+  <div class="page-head">
+    <p class="secmark">源</p>
+    <h1>来源与关于本站</h1>
+    <p class="lede">本站内容依据的 x.ai 官方指南与页面，共 31 篇。数字要有出处，出处列在这里；查不到的，就老老实实标待补全。</p>
+  </div>
+
+  <section>
+    <div id="srcDetail"></div>
+    <div class="ledger-rows" id="srcList" style="border-top:2px solid var(--ink)"></div>
+  </section>
+
+  <section class="subsec" id="about">
+    <h2>关于本站</h2>
+    <div class="prose-col">
+      <p><b>非官方中文站。</b>原站 <b>grokbotguide.dev</b>（作者 @AnatoliKopadze），内容素材来自 x.ai 官方指南，本站为学习交流用途，不代表 xAI 或原站作者。</p>
+      <p id="countNote"></p>
+      <p>内容完整度：入门 13 张卡、模式第 1 条、定价、术语表、演练场、创始人团队为完整正文；机器人 / 应用 / 提示词 / 来源以目录为主，有原始细节的条目（Projects Manager、Executive Assistant、Alfred、Inbox Manager 提示词、Grok Bot for Work 来源、Slack 应用）已写全，其余标注「详情待补全」，后续版本逐步补齐。</p>
+      <p>本站在复刻之外多走了一步：首页的五要素（人、事、项目、时间、Bot）和「例」栏目的实战样例，是本站自己的梳理，不在原站内容里。</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>非官方中文站。内容素材来自 x.ai 官方指南，原站 grokbotguide.dev（作者 @AnatoliKopadze），本站为学习交流用途，不代表 xAI 或原站作者。</p>
+    <p><a href="https://grok.com/refer/bot?code=VNRKPA5R7CT5" target="_blank" rel="noopener">通过邀请链接注册 Grok，免费使用 2 周 Premium 会员</a> · <a href="sources.html">来源与关于本站</a></p>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script>
+(function () {
+  "use strict";
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  const detailed = NODES.filter((n) => n.kind === "source" && n.desc);
+  document.getElementById("srcDetail").innerHTML = detailed.map((n) => `
+    <div class="src-detail">
+      <h3>${esc(n.title)}</h3>
+      <p>${esc(n.meta || "")}</p>
+      <p>${esc(n.desc)}</p>
+      ${n.sourceUrl ? `<p><a href="${esc(n.sourceUrl)}" target="_blank" rel="noopener">${esc(n.sourceText || "在 x.ai 阅读")}</a> · 本站用到它的提示词见<a href="rules.html#prompts">法页</a></p>` : ""}
+    </div>`).join("");
+
+  const rows = NODES.filter((n) => n.kind === "source");
+  document.getElementById("srcList").innerHTML = rows.map((n) => `
+    <div class="src-row">
+      <span class="sname">${esc(n.title)}</span>
+      <span class="smeta">${esc(n.meta || "指南 · x.ai")}${n.pending ? " · 详情待补全" : ""}</span>
+    </div>`).join("");
+
+  document.getElementById("countNote").textContent = SITE_META.countNote;
+})();
+</script>
+</body>
+</html>

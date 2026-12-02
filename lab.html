@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>练 · 机器人演练场 — Grok Bot OS 中文版</title>
+<meta name="description" content="用一句话描述一份工作，得到一份按 12 个模式写好的机器人提示词示例。静态演示，复制到 x.ai 即可创建。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-nav">
+  <a class="brand" href="index.html"><span class="bmark" aria-hidden="true"></span>Grok Bot OS 中文版</a>
+  <nav aria-label="栏目">
+    <a href="index.html">首页</a>
+    <a href="learn.html">入门</a>
+    <a href="atlas.html">编制</a>
+    <a href="rules.html">规矩</a>
+    <a href="cases.html">样例</a>
+    <a href="lab.html" class="on" aria-current="page">演练</a>
+    <a href="sources.html">来源</a>
+  </nav>
+  <a class="nav-invite" href="https://grok.com/refer/bot?code=VNRKPA5R7CT5" target="_blank" rel="noopener">领 2 周 Premium</a>
+</header>
+
+<main class="wrap">
+  <div class="page-head">
+    <p class="secmark">练</p>
+    <h1>机器人演练场</h1>
+    <p class="lede" id="labDesc">用一句话描述一份工作，得到一份按模式写好的机器人提示词示例。</p>
+  </div>
+
+  <div class="lab-layout">
+    <div class="lab-form">
+      <label for="pgJob">你的机器人要做什么？</label>
+      <textarea id="pgJob"></textarea>
+      <label for="pgFreq">运行频率</label>
+      <select id="pgFreq"></select>
+      <div style="margin-top:20px">
+        <button class="btn" id="pgBuild" type="button">生成我的机器人</button>
+      </div>
+      <label>或者试一个</label>
+      <div class="ex-chips" id="pgExamples"></div>
+      <div class="lab-steps" id="pgSteps"></div>
+    </div>
+    <div class="lab-out">
+      <h2>示例提示词</h2>
+      <p class="lo-hint" id="labTip">点「生成我的机器人」后，这里会出现一份示例提示词。</p>
+      <pre class="code" id="pgPrompt" aria-live="polite">（尚未生成）</pre>
+      <button class="copy-btn" id="pgCopy" type="button" disabled>复制提示词</button>
+      <p style="color:var(--body);font-size:14.5px;margin-top:18px">正式创建在 x.ai 上完成：把提示词粘贴进 Grok Bot，第一句就是它的岗位说明书。先只读跑三天，输出对了再给写权限。</p>
+    </div>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>非官方中文站。内容素材来自 x.ai 官方指南，原站 grokbotguide.dev（作者 @AnatoliKopadze），本站为学习交流用途，不代表 xAI 或原站作者。</p>
+    <p><a href="https://grok.com/refer/bot?code=VNRKPA5R7CT5" target="_blank" rel="noopener">通过邀请链接注册 Grok，免费使用 2 周 Premium 会员</a> · <a href="sources.html">来源与关于本站</a></p>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script>
+(function () {
+  "use strict";
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const job = document.getElementById("pgJob");
+  const freq = document.getElementById("pgFreq");
+  const pre = document.getElementById("pgPrompt");
+  const copyBtn = document.getElementById("pgCopy");
+
+  document.getElementById("labDesc").textContent = PLAYGROUND.desc;
+  document.getElementById("labTip").textContent = PLAYGROUND.demoTip;
+  job.value = PLAYGROUND.prefill;
+  freq.innerHTML = PLAYGROUND.freqs.map((f) => `<option>${esc(f)}</option>`).join("");
+  document.getElementById("pgExamples").innerHTML = PLAYGROUND.examples.map((e) =>
+    `<button type="button" data-text="${esc(e)}">${esc(e)}</button>`).join("");
+  document.getElementById("pgSteps").innerHTML = PLAYGROUND.steps.map((s, i) =>
+    `<div class="ls-row2"><span class="n">${i + 1}</span><span>${esc(s)}</span></div>`).join("");
+
+  document.getElementById("pgExamples").addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-text]");
+    if (b) { job.value = b.dataset.text; job.focus(); }
+  });
+  document.getElementById("pgBuild").addEventListener("click", () => {
+    const j = job.value.trim() || PLAYGROUND.prefill;
+    pre.textContent = "你是一个机器人。你的唯一工作是：" + j + "。\n运行频率：" + freq.value + "。\n禁区：不经我确认，不发送任何消息、不花一分钱。\n没有变化时保持沉默；有结果时用大白话简短汇报，先说最重要的。";
+    copyBtn.disabled = false;
+  });
+  copyBtn.addEventListener("click", () => {
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(pre.textContent).then(() => {
+        copyBtn.textContent = "已复制";
+        setTimeout(() => { copyBtn.textContent = "复制提示词"; }, 1600);
+      });
+    }
+  });
+})();
+</script>
+</body>
+</html>

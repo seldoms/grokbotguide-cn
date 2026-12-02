@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>例 · 实战样例：多设备、多 IM、多渠道 — Grok Bot OS 中文版</title>
+<meta name="description" content="一个按真实工作形态梳理的编制样例：一位交付负责人，5 个常开节点、4 个渠道、8 个机器人，各管一件事。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-nav">
+  <a class="brand" href="index.html"><span class="bmark" aria-hidden="true"></span>Grok Bot OS 中文版</a>
+  <nav aria-label="栏目">
+    <a href="index.html">首页</a>
+    <a href="learn.html">入门</a>
+    <a href="atlas.html">编制</a>
+    <a href="rules.html">规矩</a>
+    <a href="cases.html" class="on" aria-current="page">样例</a>
+    <a href="lab.html">演练</a>
+    <a href="sources.html">来源</a>
+  </nav>
+  <a class="nav-invite" href="https://grok.com/refer/bot?code=VNRKPA5R7CT5" target="_blank" rel="noopener">领 2 周 Premium</a>
+</header>
+
+<main class="wrap">
+  <div class="page-head">
+    <p class="secmark">例</p>
+    <h1>实战样例：一个人的多设备、多 IM、多渠道编制</h1>
+  </div>
+
+  <article class="case-article">
+    <p class="lede">这是一个按真实工作形态梳理的样例：一位科技公司的交付负责人，白天统筹一个远程交付团队和两个高校项目，晚上还有一条本地生成副业线。设备多、渠道多、会员多，靠 Grok Bot 的编制把它们拧成一股绳。样例里所有名字都是代号。</p>
+
+    <h2>一、底盘：设备和节点</h2>
+    <table class="ledger">
+      <thead><tr><th>节点</th><th>形态</th><th>在编制里的角色</th></tr></thead>
+      <tbody>
+        <tr><td>随身笔记本</td><td>出门带走，不能常开</td><td>遥控器：人看的、批的、改的都在这</td></tr>
+        <tr><td>高性能台式机</td><td>本地大显卡，家里</td><td>生成工位：图片/视频全本地跑，不走 API</td></tr>
+        <tr><td>常开服务器</td><td>宿舍，公网，24 小时开机</td><td>值班工位：夜间批量、巡检、验收</td></tr>
+        <tr><td>NAS</td><td>存储 + 自建 Git 服务</td><td>总仓库：代码仓、任务仓、台账仓都在这</td></tr>
+        <tr><td>云端虚拟机 ×4</td><td>不同厂商的 agent 各一台</td><td>外勤工位：只领活、不常驻决策</td></tr>
+      </tbody>
+    </table>
+    <p>原则：<b>常开节点共 5 个（服务器 + 4 台云虚拟机），笔记本只当遥控器，不当服务器。</b>任务走「领活制」：活放在 NAS 的任务仓里，哪个节点空闲哪个领，领到就登记，60 分钟租约，超时自动放回。</p>
+
+    <h2>二、渠道：每个 IM 只进一个门</h2>
+    <table class="ledger">
+      <thead><tr><th>渠道</th><th>谁在用</th><th>进哪个机器人</th><th>规矩</th></tr></thead>
+      <tbody>
+        <tr><td>飞书</td><td>团队、同事</td><td>总管机器人</td><td>团队消息只在这里汇总，不跨渠道转发原文</td></tr>
+        <tr><td>微信</td><td>客户、甲方</td><td>客户反馈机器人</td><td>客户的话先转成变更单，再进开发流程</td></tr>
+        <tr><td>邮件</td><td>正式往来、账号通知</td><td>总管机器人</td><td>账号类邮件只提醒，不自动处理</td></tr>
+        <tr><td>X</td><td>信息搜集</td><td>资讯机器人</td><td>只读搜集，不发言</td></tr>
+        <tr><td>知识库（Obsidian）</td><td>自己 + 各 agent</td><td>全部机器人共读共写</td><td>项目总账：一项目一文件夹，谁改项目谁登记</td></tr>
+      </tbody>
+    </table>
+    <p><b>多渠道的关键不是每个渠道都智能，而是每个渠道只有一个入口机器人，最后都汇到总管那里。</b>人只看总管的一份汇总，不用在四个 App 之间来回跳。</p>
+
+    <h2>三、机器人编制（8 个，各管一件事）</h2>
+
+    <div class="bot-entry">
+      <h3>1. 总管机器人 —— 调度台</h3>
+      <dl>
+        <div class="be-row"><dt>岗位</dt><dd>汇总四个渠道的消息和各节点的产出，维护项目总账，派活、催活、收活。</dd></div>
+        <div class="be-row"><dt>记忆</dt><dd>项目清单与状态、每个人的分工、已定的规矩（比如「上线必须人批」）。</dd></div>
+        <div class="be-row"><dt>例程</dt><dd>每小时扫一遍各渠道新消息；每天 18:00 出当日进度汇总。</dd></div>
+        <div class="be-row"><dt>连接</dt><dd>飞书、微信、邮件、知识库、NAS 任务仓。</dd></div>
+        <div class="be-row"><dt>权限</dt><dd>可读可写台账；<b>不许</b>替人发消息、不许合并代码。</dd></div>
+      </dl>
+    </div>
+
+    <div class="bot-entry">
+      <h3>2. 晨报机器人 —— 昨夜发生了什么</h3>
+      <dl>
+        <div class="be-row"><dt>岗位</dt><dd>每天 07:30 把昨夜各常开节点的产出、失败项、待批事项拼成一份晨报，发飞书。</dd></div>
+        <div class="be-row"><dt>记忆</dt><dd>哪些事算「值得打扰」（失败、待批、超期），哪些只归档。</dd></div>
+        <div class="be-row"><dt>例程</dt><dd>07:30 晨报；周一 09:40 一份周报（技术动态 + 工具榜单变化，没变化就不发）。</dd></div>
+        <div class="be-row"><dt>权限</dt><dd>只读，只发给本人。</dd></div>
+      </dl>
+    </div>
+
+    <div class="bot-entry">
+      <h3>3. 巡检机器人 —— 只发现，不动手</h3>
+      <dl>
+        <div class="be-row"><dt>岗位</dt><dd>定时扫项目代码仓和线上监控，发现问题开工单，证据齐全（日志、截图、复现步骤）。</dd></div>
+        <div class="be-row"><dt>例程</dt><dd>夜间全量巡检一轮；白天每小时增量看一眼。</dd></div>
+        <div class="be-row"><dt>权限</dt><dd>只读。<b>它开的工单它自己不许修</b>——修是下一个机器人的事，防自证。</dd></div>
+      </dl>
+    </div>
+
+    <div class="bot-entry">
+      <h3>4. 修复机器人 —— 一单一实例</h3>
+      <dl>
+        <div class="be-row"><dt>岗位</dt><dd>领工单、先复现、再修、写特征测试钉住行为，交验收。</dd></div>
+        <div class="be-row"><dt>记忆</dt><dd>项目的状态字典、门禁清单（哪些检查必须全绿）。</dd></div>
+        <div class="be-row"><dt>权限</dt><dd>可改代码可推分支；<b>不许自审、不许合并主干</b>。</dd></div>
+      </dl>
+    </div>
+
+    <div class="bot-entry">
+      <h3>5. 验收机器人 —— 新上下文裁判</h3>
+      <dl>
+        <div class="be-row"><dt>岗位</dt><dd>用全新上下文复跑测试和门禁，全绿才放行合并；合并后自动出版本说明（改了啥、怎么用）。</dd></div>
+        <div class="be-row"><dt>权限</dt><dd>可合并到演示环境；<b>生产上线永远留一个人工确认点</b>。</dd></div>
+      </dl>
+    </div>
+
+    <div class="bot-entry">
+      <h3>6. 客户反馈机器人 —— 微信那一侧的门</h3>
+      <dl>
+        <div class="be-row"><dt>岗位</dt><dd>接客户在微信里指着页面提的意见，转成标准变更单（带截图、页面、期望结果），进总管的队列；改完先发预览给客户确认，再进正式版。</dd></div>
+        <div class="be-row"><dt>记忆</dt><dd>售前承诺清单——交付时逐条对账，防「当时明明答应了」。</dd></div>
+        <div class="be-row"><dt>权限</dt><dd>可读客户消息、可建单；回复客户必须人审。</dd></div>
+      </dl>
+    </div>
+
+    <div class="bot-entry">
+      <h3>7. 夜间生成机器人 —— 副业线工头</h3>
+      <dl>
+        <div class="be-row"><dt>岗位</dt><dd>夜间在台式机上跑本地生成队列（图片、视频、配音），成品回 NAS，失败自动重试一次，晨报里汇报。</dd></div>
+        <div class="be-row"><dt>记忆</dt><dd>模型路由表（哪种活走哪个本地模型）、成本口径（全本地，不烧 API 视频额度）。</dd></div>
+        <div class="be-row"><dt>权限</dt><dd>只在台式机和 NAS 之间活动，不对外发任何东西。</dd></div>
+      </dl>
+    </div>
+
+    <div class="bot-entry">
+      <h3>8. 文档分析机器人 —— 只给证据，不下结论</h3>
+      <dl>
+        <div class="be-row"><dt>岗位</dt><dd>批量分析论文类文档，输出带锚点的证据清单和疑问清单，供专家复核。</dd></div>
+        <div class="be-row"><dt>红线</dt><dd><b>不许下「通过/不通过」的结论</b>，判断永远是人的事。</dd></div>
+        <div class="be-row"><dt>权限</dt><dd>只读文档，结果只进项目文件夹。</dd></div>
+      </dl>
+    </div>
+
+    <h2>四、模型分工（会员别闲着，也别打架）</h2>
+    <table class="ledger">
+      <thead><tr><th>活</th><th>走谁</th><th>为什么</th></tr></thead>
+      <tbody>
+        <tr><td>日常对话、Bot 主力</td><td>Grok（年费 Premium）</td><td>Bot 本体就在这</td></tr>
+        <tr><td>代码活</td><td>Kimi CLI</td><td>额度大；注意会员和代码额度共用一个月池，打满一起冻结</td></tr>
+        <tr><td>国产模型批量、音视频</td><td>千问 Token Plan</td><td>一个池里多家模型，还有生图/视频/语音</td></tr>
+        <tr><td>夜间大批量文本</td><td>GPT 中转站</td><td>便宜量大，半夜慢慢跑</td></tr>
+        <tr><td>快速问答、草稿</td><td>DeepSeek 中转</td><td>速度最快</td></tr>
+        <tr><td>交叉验证、第二意见</td><td>Gemini 双账号（4 个额度池轮换）</td><td>两个客户端各登一个号，用完交换</td></tr>
+        <tr><td>统一路由</td><td>Magpie（喜鹊）客户端</td><td>一处配置，按速度排队，不用每个工具单独配</td></tr>
+      </tbody>
+    </table>
+
+    <h2>五、一天怎么转（时间线）</h2>
+    <div class="timeline">
+      <div class="tl-row"><span class="tl-time">07:30</span><div class="tl-main"><b>晨报到飞书</b><span>昨夜巡检开了 3 张单、生成队列完成 12 条、1 项待批。人花 5 分钟批完待批项。</span></div></div>
+      <div class="tl-row"><span class="tl-time">09:00</span><div class="tl-main"><b>客户变更单进队列</b><span>客户在微信提了两处页面修改，反馈机器人转成变更单，总管派给修复机器人。</span></div></div>
+      <div class="tl-row"><span class="tl-time">11:30</span><div class="tl-main"><b>验收全绿，演示环境更新</b><span>修复完成，验收机器人跑门禁全绿，演示环境自动更新；预览链接经人审后发回客户。</span></div></div>
+      <div class="tl-row"><span class="tl-time">15:00</span><div class="tl-main"><b>证据清单交回</b><span>论文分析机器人交回一批证据清单，专家只看清单复核，不用通读原文。</span></div></div>
+      <div class="tl-row"><span class="tl-time">18:00</span><div class="tl-main"><b>当日汇总</b><span>总管出当日汇总：谁在等谁、哪单超期，一目了然。</span></div></div>
+      <div class="tl-row"><span class="tl-time">23:00</span><div class="tl-main"><b>夜间队列启动</b><span>巡检全量扫一轮、生成机器人开工、GPT 中转跑批量文本。人睡觉，节点干活——睡满 7 小时比什么都重要。</span></div></div>
+    </div>
+
+    <h2>六、四条刹车（所有机器人共用）</h2>
+    <ol>
+      <li><b>花钱</b>先问人；</li>
+      <li><b>给真人发消息</b>先给人审；</li>
+      <li><b>删东西</b>先问人；</li>
+      <li><b>生产上线</b>只出证据，人拍板。</li>
+    </ol>
+    <p>这正对应 Grok Bot 的核心模式：<i>「它在花钱之前会先问你」</i>，再加上<i>「一个机器人只干一件事」</i>、<i>「记忆负责记事，不靠聊天记录」</i>、<i>「没排进例程的事就不会发生」</i>。</p>
+
+    <h2>七、落地顺序（别一口气全建）</h2>
+    <ol>
+      <li><b>第一周</b>：只建总管 + 晨报两个机器人，把四个渠道的消息汇总跑通；</li>
+      <li><b>第二周</b>：加巡检，让工单流动起来；</li>
+      <li><b>第三周</b>：加客户反馈，打通微信到变更单这一段；</li>
+      <li><b>第四周</b>：加夜间生成和验收，夜里这班岗才算站全。</li>
+    </ol>
+    <p>每加一个机器人，先让它只读跑三天，输出对了再给写权限。</p>
+    <p style="margin-top:26px"><a href="lab.html">去演练场，先做第一个机器人</a> · <a href="atlas.html#teams">看图谱页的团队编制</a></p>
+  </article>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>非官方中文站。内容素材来自 x.ai 官方指南，原站 grokbotguide.dev（作者 @AnatoliKopadze），本站为学习交流用途，不代表 xAI 或原站作者。</p>
+    <p><a href="https://grok.com/refer/bot?code=VNRKPA5R7CT5" target="_blank" rel="noopener">通过邀请链接注册 Grok，免费使用 2 周 Premium 会员</a> · <a href="sources.html">来源与关于本站</a></p>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>法 · 模式与提示词 — Grok Bot OS 中文版</title>
+<meta name="description" content="每个官方机器人都在遵守的 12 个模式，以及 18 个官方提示词与 2 个提示包。规矩先行，提示词拿来就用。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-nav">
+  <a class="brand" href="index.html"><span class="bmark" aria-hidden="true"></span>Grok Bot OS 中文版</a>
+  <nav aria-label="栏目">
+    <a href="index.html">首页</a>
+    <a href="learn.html">入门</a>
+    <a href="atlas.html">编制</a>
+    <a href="rules.html" class="on" aria-current="page">规矩</a>
+    <a href="cases.html">样例</a>
+    <a href="lab.html">演练</a>
+    <a href="sources.html">来源</a>
+  </nav>
+  <a class="nav-invite" href="https://grok.com/refer/bot?code=VNRKPA5R7CT5" target="_blank" rel="noopener">领 2 周 Premium</a>
+</header>
+
+<main class="wrap">
+  <div class="page-head">
+    <p class="secmark">法</p>
+    <h1>规矩：12 个模式，18 个提示词</h1>
+    <p class="lede">人和 Bot 协作靠的不是默契，是写下来的规矩。模式是每个官方机器人都在遵守的 12 条；提示词是机器人的岗位说明书，复制过去就能起一个机器人。先看模式，再拿提示词。</p>
+  </div>
+
+  <section id="patterns">
+    <div id="patternList"></div>
+  </section>
+
+  <section class="subsec" id="prompts">
+    <h2>提示词</h2>
+    <p>18 个官方提示词与 2 个提示包。其中 Inbox Manager 有完整原文——它本身就是一份规矩样本：默认只读、只起草不发送、无变化就沉默、绝不编造数字，和模式 06、07、08、09、10 正好对照。</p>
+    <div id="promptFull"></div>
+    <div class="ledger-rows" id="promptRows" style="margin-top:26px"></div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>非官方中文站。内容素材来自 x.ai 官方指南，原站 grokbotguide.dev（作者 @AnatoliKopadze），本站为学习交流用途，不代表 xAI 或原站作者。</p>
+    <p><a href="https://grok.com/refer/bot?code=VNRKPA5R7CT5" target="_blank" rel="noopener">通过邀请链接注册 Grok，免费使用 2 周 Premium 会员</a> · <a href="sources.html">来源与关于本站</a></p>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script>
+(function () {
+  "use strict";
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  /* 模式 12 条逐条成文 */
+  document.getElementById("patternList").innerHTML = PATTERNS.map((p) => {
+    let h = `<article class="pattern-article" id="${esc(p.id)}">`;
+    h += `<span class="pa-num">模式 ${esc(p.num)}</span>`;
+    h += `<h2>${esc(p.title)}</h2>`;
+    if (p.en) h += `<p class="pa-en">${esc(p.en)}</p>`;
+    if (p.desc) h += `<p>${esc(p.desc)}</p>`;
+    if (p.intro) h += `<p>${esc(p.intro)}</p>`;
+    if (p.quote) h += `<blockquote>${esc(p.quote.t)}<span class="by">—— ${esc(p.quote.by)}</span></blockquote>`;
+    (p.sections || []).forEach((s) => {
+      h += `<h3>${esc(s.h)}</h3>`;
+      h += s.code ? `<pre class="code">${esc(s.t)}</pre>` : `<p>${esc(s.t)}</p>`;
+    });
+    if (p.pending) h += `<div class="pending-note">本条先给一句话简介，完整正文待补全。</div>`;
+    h += "</article>";
+    return h;
+  }).join("");
+
+  /* 有全文的提示词 */
+  const full = NODES.filter((n) => n.kind === "prompt" && n.code);
+  document.getElementById("promptFull").innerHTML = full.map((n) => `
+    <div class="prompt-head" id="${esc(n.id)}">
+      <h3>${esc(n.title)}</h3>
+      <span class="ph-meta">${esc(n.meta || "")}</span>
+      <span style="flex:1"></span>
+      <button class="copy-btn" data-copycode="${esc(n.id)}">复制提示词</button>
+    </div>
+    <p style="color:var(--body);max-width:44rem">${esc(n.desc || "")}</p>
+    <pre class="code" style="max-width:44rem">${esc(n.code)}</pre>
+    ${n.sourceUrl ? `<p style="font-size:14px"><a href="${esc(n.sourceUrl)}" target="_blank" rel="noopener">出处：x.ai 官方指南《Grok Bot for Work》</a></p>` : ""}
+  `).join("");
+
+  /* 其余提示词与提示包：台账行 */
+  const rows = NODES.filter((n) => (n.kind === "prompt" && !n.code) || n.kind === "pack");
+  document.getElementById("promptRows").innerHTML = rows.map((n) => `
+    <div class="ledger-row" style="grid-template-columns:1fr auto">
+      <span class="lr-main"><b>${esc(n.title)}</b><span>${esc(n.desc || n.meta || (n.kind === "pack" ? "提示包" : "官方提示词"))}</span></span>
+      <span class="lr-side">${n.kind === "pack" ? "提示包" : "官方提示词"}${n.pending ? " · 待补全" : ""}</span>
+    </div>`).join("");
+
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-copycode]");
+    if (!b) return;
+    const n = NODE_BY_ID[b.dataset.copycode];
+    if (n && n.code && navigator.clipboard) {
+      navigator.clipboard.writeText(n.code).then(() => {
+        const old = b.textContent;
+        b.textContent = "已复制";
+        setTimeout(() => { b.textContent = old; }, 1600);
+      });
+    }
+  });
+})();
+</script>
+</body>
+</html>

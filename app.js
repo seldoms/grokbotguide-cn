@@ -145,11 +145,12 @@
       if (p.x < -60 || p.y < -60 || p.x > r.width + 60 || p.y > r.height + 60) continue;
       const rad = nodeRadius(n) * Math.min(1.6, Math.max(0.55, view.k + 0.35));
       const base = n.cat === "os" ? cssVars.ink : catColor(n.cat);
-      const grad = ctx.createRadialGradient(p.x - rad * 0.35, p.y - rad * 0.4, rad * 0.15, p.x, p.y, rad);
-      grad.addColorStop(0, n.cat === "os" ? shade("#666666", 60) : shade(base, 55));
-      grad.addColorStop(1, n.cat === "os" ? "#111111" : base);
-      ctx.fillStyle = grad;
+      /* 新视觉：平涂节点 + 细环，不再用旧版渐变气泡 */
+      ctx.fillStyle = base;
       ctx.beginPath(); ctx.arc(p.x, p.y, rad, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = n.cat === "os" ? cssVars.bg : shade(base, -28);
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.arc(p.x, p.y, Math.max(1, rad - 0.5), 0, Math.PI * 2); ctx.stroke();
       if (n.id === selectedId || n.id === hoverId) {
         ctx.strokeStyle = cssVars.ink; ctx.lineWidth = 1.6;
         ctx.beginPath(); ctx.arc(p.x, p.y, rad + 5, 0, Math.PI * 2); ctx.stroke();

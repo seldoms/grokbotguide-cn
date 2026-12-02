@@ -1,79 +1,244 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="light">
+<html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Grok Bot OS 中文版 — 15 分钟搞懂 Grok Bot 和 AI 智能体</title>
-<meta name="description" content="非官方中文复刻：整本 Grok Bot 手册，一张知识图谱看完。入门 13 张卡、55 个官方机器人、18 个官方提示词、12 个模式。">
+<title>Grok Bot OS 中文版 — 当机器人能干活了，人该干什么？</title>
+<meta name="description" content="非官方中文站：不只复刻 Grok Bot 手册，还往前一步——人、事、项目、时间、Bot，五要素讲清这个时代的人机协作。">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<header>
-  <button class="pill brand" id="brandBtn"><span class="dot">▮▮</span><span id="brandName">Grok Bot OS 中文版</span></button>
-  <button class="pill" id="contentsBtn">目录</button>
-  <button class="pill" id="buildBtn">做一个机器人</button>
-  <button class="pill" id="teamsBtn">团队</button>
-  <div class="nav-right">
-    <div class="search-wrap">
-      <input id="searchInput" type="text" placeholder="搜索机器人、提示词、应用…" autocomplete="off">
-      <span class="kbd">/</span>
-      <div class="search-results" id="searchResults"></div>
-    </div>
-    <span class="pill" id="clockPill" title="导览时长">15:00</span>
-    <button class="pill icon-btn" id="themeBtn" title="深色 / 浅色切换">◐</button>
-  </div>
+<header class="site-nav">
+  <a class="brand" href="index.html"><span class="bmark" aria-hidden="true"></span>Grok Bot OS 中文版</a>
+  <nav aria-label="栏目">
+    <a href="index.html" class="on" aria-current="page">首页</a>
+    <a href="learn.html">入门</a>
+    <a href="atlas.html">编制</a>
+    <a href="rules.html">规矩</a>
+    <a href="cases.html">样例</a>
+    <a href="lab.html">演练</a>
+    <a href="sources.html">来源</a>
+  </nav>
+  <a class="nav-invite" href="https://grok.com/refer/bot?code=VNRKPA5R7CT5" target="_blank" rel="noopener">领 2 周 Premium</a>
 </header>
 
-<main>
-  <aside class="left" id="leftCol">
-    <p class="eyebrow" id="eyebrow"></p>
-    <h1 id="mainTitle"></h1>
-    <p class="intro" id="mainIntro"></p>
-    <p class="sub" id="mainSub"></p>
-    <div id="entryCards"></div>
-    <div class="stats" id="statsRow"></div>
-    <button class="btn-black" id="tourBtn">▶ 开始 15 分钟导览</button>
-  </aside>
+<main class="wrap">
 
-  <section class="graph" id="graphSection">
-    <canvas id="graphCanvas"></canvas>
-    <div class="graph-hint">拖动平移 · 滚轮缩放 · 点气泡看详情</div>
-    <div class="legend" id="legend"></div>
-    <button class="legend-reset" id="resetView" title="重置视图">↺</button>
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="hero-label">非官方中文站 · 讲人和机器人怎么协作</p>
+      <h1>当机器人能干活了，人该干什么？</h1>
+      <p class="answer">人管判断，Bot 管执行，事在台账里流动，时间由例程驱动。</p>
+      <p class="hero-sub">Grok Bot 给你的不是一个会答题的 AI，而是一支能替你干活的机器人队伍。这本站先把原站的手册完整译过来，再往前走一步：机器人怎么编成队伍、事怎么在人和机器人之间流动、人的时间该花在哪。五个概念，是整本站的骨架。</p>
+      <div class="hero-links">
+        <a class="btn" href="learn.html">从入门开始学</a>
+        <a class="btn-line" href="cases.html">读实战样例</a>
+      </div>
+    </div>
+
+    <svg class="hero-graph" id="heroGraph" viewBox="0 0 560 400" role="img" aria-label="五要素关系图：人、Bot、项目、事、时间">
+      <line class="edge" data-a="human" data-b="bot" x1="280" y1="52" x2="88" y2="178"></line>
+      <line class="edge" data-a="bot" data-b="thing" x1="88" y1="178" x2="280" y2="318"></line>
+      <line class="edge" data-a="thing" data-b="project" x1="280" y1="318" x2="472" y2="178"></line>
+      <line class="edge" data-a="project" data-b="human" x1="472" y1="178" x2="280" y2="52"></line>
+      <line class="edge" data-a="time" data-b="bot" x1="280" y1="178" x2="88" y2="178"></line>
+      <line class="edge" data-a="time" data-b="human" x1="280" y1="178" x2="280" y2="52"></line>
+      <text class="edge-label" x="168" y="98">判断</text>
+      <text class="edge-label" x="160" y="266">执行</text>
+      <text class="edge-label" x="392" y="266">归属</text>
+      <text class="edge-label" x="382" y="98">台账接续</text>
+      <text class="edge-label" x="150" y="164">例程驱动</text>
+      <text class="edge-label" x="290" y="112">约束</text>
+      <a class="node" href="#el-human" data-node="human" aria-label="人：判断者">
+        <g><circle cx="280" cy="52" r="35" style="stroke:var(--c-human)"></circle>
+        <text x="280" y="50" font-size="19">人</text>
+        <text class="role" x="280" y="70">判断者</text></g>
+      </a>
+      <a class="node" href="#el-bot" data-node="bot" aria-label="Bot：执行者">
+        <g><circle cx="88" cy="178" r="35" style="stroke:var(--c-bot)"></circle>
+        <text x="88" y="176" font-size="17">Bot</text>
+        <text class="role" x="88" y="196">执行者</text></g>
+      </a>
+      <a class="node" href="#el-project" data-node="project" aria-label="项目：容器">
+        <g><circle cx="472" cy="178" r="35" style="stroke:var(--c-project)"></circle>
+        <text x="472" y="176" font-size="19">项目</text>
+        <text class="role" x="472" y="196">容器</text></g>
+      </a>
+      <a class="node" href="#el-thing" data-node="thing" aria-label="事：工作单元">
+        <g><circle cx="280" cy="318" r="35" style="stroke:var(--c-thing)"></circle>
+        <text x="280" y="316" font-size="19">事</text>
+        <text class="role" x="280" y="336">工作单元</text></g>
+      </a>
+      <a class="node" href="#el-time" data-node="time" aria-label="时间：节奏">
+        <g><circle cx="280" cy="178" r="31" style="stroke:var(--c-time)"></circle>
+        <text x="280" y="176" font-size="17">时间</text>
+        <text class="role" x="280" y="194">节奏</text></g>
+      </a>
+    </svg>
+
     <a class="invite-bubble" href="https://grok.com/refer/bot?code=VNRKPA5R7CT5" target="_blank" rel="noopener" title="通过邀请链接注册，免费使用 2 周 Premium">
       <span class="ib-tag">限时邀请</span>
       <span class="ib-big">免费 2 周</span>
       <span class="ib-mid">Premium 会员</span>
-      <span class="ib-cta">点我接受邀请 →</span>
+      <span class="ib-cta">点我接受邀请</span>
     </a>
   </section>
 
-  <aside class="detail" id="detailPanel"></aside>
+  <section class="el-sec" id="el-human">
+    <div class="el-rail">
+      <div class="el-dot" style="background:var(--c-human)"></div>
+      <h2>人</h2>
+      <p class="el-role">判断者</p>
+    </div>
+    <div class="el-body">
+      <p class="el-concept">人只干三件事：<b>定方向、做判断、踩刹车</b>。剩下的都交给机器人——但每一件交出去的事，都要先说清边界。</p>
+      <div class="verb-rows">
+        <div class="verb-row"><b>定方向</b><span>今年做什么、不做什么，先想清楚，再往下派活。</span></div>
+        <div class="verb-row"><b>做判断</b><span>证据和方案摆到面前，选哪个，人说了算。</span></div>
+        <div class="verb-row"><b>踩刹车</b><span>花钱、发消息、上线之前，最后一下由人来按。</span></div>
+      </div>
+      <div class="rule-block"><span class="rb-label">规矩</span>花钱、给真人发消息、生产上线，永远人拍板。机器人可以把一切都准备好，就是不能替你按下去。</div>
+      <p class="example-line"><b>例子：</b>上线守门机器人把测试结果和风险清单都备齐，只出证据；人看完点了确认，才发布。</p>
+    </div>
+  </section>
+
+  <section class="el-sec" id="el-bot">
+    <div class="el-rail">
+      <div class="el-dot" style="background:var(--c-bot)"></div>
+      <h2>Bot</h2>
+      <p class="el-role">执行者</p>
+    </div>
+    <div class="el-body">
+      <p class="el-concept">Bot 是一岗一责的执行者：<b>有记忆、有例程、有权限边界，干活留痕</b>。它不自证清白，也不越权帮忙。</p>
+      <div class="spec-rows">
+        <div class="spec-row"><b>记忆</b><span>每次运行都带上的长期事实，记事靠记忆，不靠聊天记录。</span></div>
+        <div class="spec-row"><b>例程</b><span>按时间表自己醒来干活；没排进例程的事，就不会发生。</span></div>
+        <div class="spec-row"><b>权限</b><span>能读什么、能写什么、什么必须先问人，写死在岗位里。</span></div>
+        <div class="spec-row"><b>留痕</b><span>每次运行做了什么、改了什么，都有记录可查。</span></div>
+      </div>
+      <div class="rule-block"><span class="rb-label">规矩</span>不自证、不越权——巡检机器人只开单不修，修复机器人不自审、也不合并自己的代码。</div>
+      <p class="example-line"><b>例子：</b>验收机器人用一个全新的上下文当裁判，复跑全部检查，全绿了才放行合并。</p>
+    </div>
+  </section>
+
+  <section class="el-sec" id="el-project">
+    <div class="el-rail">
+      <div class="el-dot" style="background:var(--c-project)"></div>
+      <h2>项目</h2>
+      <p class="el-role">容器</p>
+    </div>
+    <div class="el-body">
+      <p class="el-concept">项目是容器：<b>一个项目一个台账</b>，人和 Bot 都在同一个台账里工作。谁接手，先读台账，再动手。</p>
+      <div class="ledger-sample">
+        <div class="ls-title">项目台账卡（示例）</div>
+        <dl>
+          <div class="ls-row"><dt>状态</dt><dd><b>温热</b> · 14 天内有动静</dd></div>
+          <div class="ls-row"><dt>类别</dt><dd>客户项目</dd></div>
+          <div class="ls-row"><dt>接续点</dt><dd>等对方确认数据接口，下一步出对接清单</dd></div>
+          <div class="ls-row"><dt>上次登记</dt><dd>昨天 18:02 · 验收机器人</dd></div>
+        </dl>
+      </div>
+      <div class="rule-block"><span class="rb-label">规矩</span>项目卡必须写状态和接续点——那是写给下一个接手的人（或机器人）看的。</div>
+      <p class="example-line"><b>例子：</b>任何 agent 改了项目，先在台账里登记：改了什么、为什么、下一步在哪。</p>
+    </div>
+  </section>
+
+  <section class="el-sec" id="el-thing">
+    <div class="el-rail">
+      <div class="el-dot" style="background:var(--c-thing)"></div>
+      <h2>事</h2>
+      <p class="el-role">流动的工作单元</p>
+    </div>
+    <div class="el-body">
+      <p class="el-concept">事是流动的工作单元。一切事都变成工单：<b>有证据、有状态、有负责人、有完成标志</b>，在人和 Bot 之间交接。</p>
+      <div class="flow-rows">
+        <div class="flow-row"><span class="f-num">1</span><b>客户一句话</b><span>在微信里指着页面提意见，还是闲聊的样子。</span></div>
+        <div class="flow-row"><span class="f-num">2</span><b>变更单</b><span>转成带截图、页面和期望结果的标准工单。</span></div>
+        <div class="flow-row"><span class="f-num">3</span><b>预览确认</b><span>改完先发预览给客户，点头才算数。</span></div>
+        <div class="flow-row"><span class="f-num">4</span><b>正式版</b><span>确认后才合并进正式版本，全程留痕。</span></div>
+      </div>
+      <div class="rule-block"><span class="rb-label">规矩</span>没有工单的事不存在；交接就是产品——交出去的东西，要让接的人能直接干。</div>
+      <p class="example-line"><b>例子：</b>一句「这个列表能不能按拼音搜」，进来是闲聊，出去是一张能排期的变更单。</p>
+    </div>
+  </section>
+
+  <section class="el-sec" id="el-time">
+    <div class="el-rail">
+      <div class="el-dot" style="background:var(--c-time)"></div>
+      <h2>时间</h2>
+      <p class="el-role">节奏</p>
+    </div>
+    <div class="el-body">
+      <p class="el-concept">时间是节奏。例程是 Bot 的心跳：晨报、巡检、夜间队列，各按各的表走；领活带租约，防两个节点抢同一件活。</p>
+      <div class="routine-rows">
+        <div class="routine-row"><span class="r-time">07:30</span><b>晨报</b><span>昨夜产出、失败项、待批事项，拼成一份发到手机。</span></div>
+        <div class="routine-row"><span class="r-time">每小时</span><b>巡检增量</b><span>新消息、新提交、新告警，扫一遍，有事开单。</span></div>
+        <div class="routine-row"><span class="r-time">23:00</span><b>夜间队列</b><span>全量巡检、批量生成、长任务，趁人睡觉跑完。</span></div>
+      </div>
+      <div class="rule-block"><span class="rb-label">规矩</span>人的时间只花在判断上。机器的时间表排满，人的日程留白——睡眠是底线。</div>
+      <p class="example-line"><b>例子：</b>23:00 队列开工，人睡觉，节点干活；第二天 07:30，晨报已经在手机里了。</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="home-sec-head">
+      <h2>一天怎么转</h2>
+      <p>把五要素放进真实的一天：人只出现在需要判断的点上，其余时间，事在台账里自己流动。</p>
+    </div>
+    <div class="timeline">
+      <div class="tl-row"><span class="tl-time">07:30</span><div class="tl-main"><b>晨报到飞书</b><span>昨夜巡检开了 3 张单、生成队列完成 12 条、1 项待批；人花 5 分钟批完待批项。</span></div></div>
+      <div class="tl-row"><span class="tl-time">09:00</span><div class="tl-main"><b>客户变更单进队列</b><span>微信里两处页面修改被转成变更单，总管派给修复机器人。</span></div></div>
+      <div class="tl-row"><span class="tl-time">11:30</span><div class="tl-main"><b>验收全绿，演示环境更新</b><span>修复完成，门禁全绿，演示环境自动更新；预览链接经人审后发回客户。</span></div></div>
+      <div class="tl-row"><span class="tl-time">15:00</span><div class="tl-main"><b>证据清单交回</b><span>文档分析机器人交回一批带锚点的证据清单，专家只看清单复核，不用通读原文。</span></div></div>
+      <div class="tl-row"><span class="tl-time">18:00</span><div class="tl-main"><b>当日汇总</b><span>总管出汇总：谁在等谁、哪单超期，一目了然。</span></div></div>
+      <div class="tl-row"><span class="tl-time">23:00</span><div class="tl-main"><b>夜间队列开工</b><span>全量巡检、批量生成、长文本开跑。人睡觉，节点干活。</span></div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="home-sec-head">
+      <h2>从这里往下走</h2>
+    </div>
+    <div class="ledger-rows">
+      <a class="ledger-row" href="learn.html">
+        <span class="lr-mark" style="color:var(--c-human)">学</span>
+        <span class="lr-main"><b>入门</b><span>从零开始，13 张卡顺读一遍，搞懂机器人、记忆、例程和权限。</span></span>
+        <span class="lr-side">13 张卡 · 术语 · 定价</span>
+      </a>
+      <a class="ledger-row" href="atlas.html">
+        <span class="lr-mark" style="color:var(--c-bot)">编</span>
+        <span class="lr-main"><b>图谱与编制</b><span>225 个节点的关系图谱，加上按职业分的 9 种团队编制。</span></span>
+        <span class="lr-side">图谱 · 团队编制</span>
+      </a>
+      <a class="ledger-row" href="cases.html">
+        <span class="lr-mark" style="color:var(--c-thing)">例</span>
+        <span class="lr-main"><b>实战样例</b><span>一个人的多设备、多 IM、多渠道编制，照着就能搭一套自己的。</span></span>
+        <span class="lr-side">长文 · 含落地顺序</span>
+      </a>
+    </div>
+  </section>
+
 </main>
 
-<footer>
-  <span id="footerText"></span>
-  <span class="spacer"></span>
-  <button class="about-link" id="aboutBtn">关于本站</button>
-  <span>原站：grokbotguide.dev</span>
+<footer class="site-foot">
+  <div class="wrap">
+    <p>非官方中文站。内容素材来自 x.ai 官方指南，原站 grokbotguide.dev（作者 @AnatoliKopadze），本站为学习交流用途，不代表 xAI 或原站作者。</p>
+    <p><a href="https://grok.com/refer/bot?code=VNRKPA5R7CT5" target="_blank" rel="noopener">通过邀请链接注册 Grok，免费使用 2 周 Premium 会员</a> · <a href="sources.html">来源与关于本站</a></p>
+  </div>
 </footer>
 
-<div class="modal-back" id="contentsModal">
-  <div class="modal contents">
-    <div class="m-head"><h2>目录</h2><span class="spacer"></span><button class="round-btn" data-close="contentsModal">×</button></div>
-    <div class="contents-cols" id="contentsCols"></div>
-  </div>
-</div>
-
-<div class="modal-back" id="aboutModal">
-  <div class="modal about">
-    <div class="m-head"><h2>关于本站</h2><span class="spacer"></span><button class="round-btn" data-close="aboutModal">×</button></div>
-    <div id="aboutBody"></div>
-  </div>
-</div>
-
-<script src="data.js"></script>
-<script src="app.js"></script>
+<script>
+(function () {
+  var svg = document.getElementById("heroGraph");
+  if (!svg) return;
+  svg.querySelectorAll(".node").forEach(function (n) {
+    n.addEventListener("mouseenter", function () { svg.dataset.active = n.dataset.node; });
+    n.addEventListener("mouseleave", function () { svg.removeAttribute("data-active"); });
+    n.addEventListener("focus", function () { svg.dataset.active = n.dataset.node; });
+    n.addEventListener("blur", function () { svg.removeAttribute("data-active"); });
+  });
+})();
+</script>
 </body>
 </html>

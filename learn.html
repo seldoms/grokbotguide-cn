@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>学 · 入门 — Grok Bot OS 中文版</title>
+<meta name="description" content="入门 13 张卡顺读一遍：什么是 Grok Bot、记忆、技能、例程、集成、权限、模板、团队机器人。附定价与术语表。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-nav">
+  <a class="brand" href="index.html"><span class="bmark" aria-hidden="true"></span>Grok Bot OS 中文版</a>
+  <nav aria-label="栏目">
+    <a href="index.html">首页</a>
+    <a href="learn.html" class="on" aria-current="page">入门</a>
+    <a href="atlas.html">编制</a>
+    <a href="rules.html">规矩</a>
+    <a href="cases.html">样例</a>
+    <a href="lab.html">演练</a>
+    <a href="sources.html">来源</a>
+  </nav>
+  <a class="nav-invite" href="https://grok.com/refer/bot?code=VNRKPA5R7CT5" target="_blank" rel="noopener">领 2 周 Premium</a>
+</header>
+
+<main class="wrap">
+  <div class="page-head">
+    <p class="secmark">学</p>
+    <h1>入门：13 张卡，顺读一遍</h1>
+    <p class="lede">从零开始，用大白话讲清 Grok Bot 和 AI 智能体：它们是什么、怎么工作、靠什么记住事、按什么表干活、权限怎么划。读完这 13 张，再去演练场做你的第一个机器人。</p>
+  </div>
+
+  <div class="reader-layout">
+    <nav class="path-nav" id="pathNav" aria-label="入门卡片目录"></nav>
+    <article class="reader-article" id="readerArticle">
+      <noscript><p>这页的卡片内容需要 JavaScript 渲染。也可以去<a href="atlas.html">图谱页</a>点「入门」枢纽逐张看。</p></noscript>
+    </article>
+  </div>
+
+  <section class="subsec" id="pricing">
+    <h2>定价</h2>
+    <p>X 订阅把 Grok、Grok Bot、Cursor 和 X Premium 打包在一起。Grok Bot 也包含在 SuperGrok、Cursor Pro 和 Cursor Teams 里。</p>
+    <div class="price-rows">
+      <div class="price-row"><span class="pname">Premium</span><span class="puse">1× 用量</span><span class="pprice">$30 / 月</span></div>
+      <div class="price-row"><span class="pname">Super</span><span class="puse">3.5× 用量</span><span class="pprice">$100 / 月</span></div>
+      <div class="price-row"><span class="pname">Ultra</span><span class="puse">12× 用量</span><span class="pprice">$200 / 月</span></div>
+    </div>
+    <p style="color:var(--muted);font-size:14px">本站页脚有邀请链接：通过邀请注册可免费使用 2 周 Premium。</p>
+  </section>
+
+  <section class="subsec" id="glossary">
+    <h2>术语表</h2>
+    <p>每个机器人页面上都会出现的词，先在这里对齐口径。</p>
+    <div class="gloss-list" id="glossList"></div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>非官方中文站。内容素材来自 x.ai 官方指南，原站 grokbotguide.dev（作者 @AnatoliKopadze），本站为学习交流用途，不代表 xAI 或原站作者。</p>
+    <p><a href="https://grok.com/refer/bot?code=VNRKPA5R7CT5" target="_blank" rel="noopener">通过邀请链接注册 Grok，免费使用 2 周 Premium 会员</a> · <a href="sources.html">来源与关于本站</a></p>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script>
+(function () {
+  "use strict";
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const nav = document.getElementById("pathNav");
+  const art = document.getElementById("readerArticle");
+  let cur = 0;
+
+  nav.innerHTML = CARDS.map((c, i) =>
+    `<button data-i="${i}"><span class="pn-num">${esc(c.num)}</span><span>${esc(c.title)}</span></button>`).join("");
+
+  function render(i) {
+    cur = Math.max(0, Math.min(CARDS.length - 1, i));
+    const c = CARDS[cur];
+    nav.querySelectorAll("button").forEach((b, j) => b.classList.toggle("on", j === cur));
+    let h = `<p class="ra-progress">第 ${cur + 1} / ${CARDS.length} 张</p>`;
+    h += `<h2>${esc(c.title)}</h2>`;
+    if (c.en) h += `<p class="ra-en">${esc(c.en)}</p>`;
+    h += `<p class="ra-desc">${esc(c.desc)}</p>`;
+    (c.sections || []).forEach((s) => { h += `<h3>${esc(s.h)}</h3><p>${esc(s.t)}</p>`; });
+    if (c.example) {
+      h += `<div class="ra-example"><b>真实案例</b><br>${esc(c.example.t)}` +
+        (c.example.link === "prompt-inbox-manager" ? `<br><a href="rules.html#prompts">去看法页看这份提示词全文</a>` : "") + "</div>";
+    }
+    if (c.tip) h += `<h3>小提示</h3><p>${esc(c.tip)}</p>`;
+    const prev = CARDS[cur - 1], next = CARDS[cur + 1];
+    h += `<div class="reader-nav">
+      <button id="raPrev" ${prev ? "" : "disabled"}>${prev ? "上一张：" + esc(prev.title) : "上一张"}</button>
+      <button class="next" id="raNext" ${next ? "" : "disabled"}>${next ? "下一张：" + esc(next.title) : "读完了，去演练场"}</button>
+    </div>`;
+    if (!next) h += `<p style="margin-top:14px"><a href="lab.html">去演练场，做你的第一个机器人</a></p>`;
+    art.innerHTML = h;
+    const pv = document.getElementById("raPrev"), nx = document.getElementById("raNext");
+    if (pv) pv.addEventListener("click", () => go(cur - 1));
+    if (nx) nx.addEventListener("click", () => go(cur + 1));
+  }
+  function go(i) {
+    render(i);
+    history.replaceState(null, "", "#" + CARDS[cur].id);
+    document.querySelector(".reader-layout").scrollIntoView({ block: "start" });
+  }
+  nav.addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-i]");
+    if (b) go(parseInt(b.dataset.i, 10));
+  });
+  const fromHash = CARDS.findIndex((c) => "#" + c.id === location.hash);
+  render(fromHash >= 0 ? fromHash : 0);
+
+  document.getElementById("glossList").innerHTML = GLOSSARY.map((g) =>
+    `<div class="gloss-row"><div class="gterm">${esc(g.term)}<span class="gen">${esc(g.en)}</span></div><div class="gdef">${esc(g.def)}</div></div>`).join("");
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>编 · 图谱与团队编制 — Grok Bot OS 中文版</title>
+<meta name="description" content="225 个节点的知识图谱：入门、官方机器人、社区机器人、应用、提示词、模式、来源，连线是它们之间真实的关联。附 9 种团队编制。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-nav">
+  <a class="brand" href="index.html"><span class="bmark" aria-hidden="true"></span>Grok Bot OS 中文版</a>
+  <nav aria-label="栏目">
+    <a href="index.html">首页</a>
+    <a href="learn.html">入门</a>
+    <a href="atlas.html" class="on" aria-current="page">编制</a>
+    <a href="rules.html">规矩</a>
+    <a href="cases.html">样例</a>
+    <a href="lab.html">演练</a>
+    <a href="sources.html">来源</a>
+  </nav>
+  <a class="nav-invite" href="https://grok.com/refer/bot?code=VNRKPA5R7CT5" target="_blank" rel="noopener">领 2 周 Premium</a>
+</header>
+
+<div class="wrap atlas-head">
+  <p class="ah-label" id="eyebrow"></p>
+  <h1 id="mainTitle"></h1>
+  <p class="ah-intro" id="mainIntro"></p>
+  <p class="ah-sub" id="mainSub"></p>
+  <div class="atlas-actions">
+    <button class="tool-btn primary" id="tourBtn">开始导览</button>
+    <button class="tool-btn" id="contentsBtn">目录</button>
+    <button class="tool-btn" id="buildBtn">演练场</button>
+    <button class="tool-btn" id="teamsBtn">团队</button>
+    <button class="tool-btn" id="brandBtn"><span id="brandName"></span> · 回到全图</button>
+    <button class="tool-btn" id="themeBtn" aria-label="深色 / 浅色切换">◐</button>
+    <div class="search-wrap">
+      <input id="searchInput" type="text" placeholder="搜索机器人、提示词、应用…" autocomplete="off" aria-label="搜索">
+      <span class="kbd">/</span>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </div>
+  <div class="stats" id="statsRow"></div>
+  <div class="entry-strip" id="entryCards"></div>
+</div>
+
+<main class="atlas-main">
+  <section class="graph" id="graphSection" aria-label="知识图谱">
+    <canvas id="graphCanvas"></canvas>
+    <div class="graph-hint">拖动平移 · 滚轮缩放 · 点节点看详情</div>
+    <div class="legend" id="legend"></div>
+    <button class="legend-reset" id="resetView" title="重置视图" aria-label="重置视图">↺</button>
+    <a class="invite-bubble" href="https://grok.com/refer/bot?code=VNRKPA5R7CT5" target="_blank" rel="noopener" title="通过邀请链接注册，免费使用 2 周 Premium">
+      <span class="ib-tag">限时邀请</span>
+      <span class="ib-big">免费 2 周</span>
+      <span class="ib-mid">Premium 会员</span>
+      <span class="ib-cta">点我接受邀请</span>
+    </a>
+  </section>
+  <aside class="detail" id="detailPanel" aria-label="节点详情"></aside>
+</main>
+
+<section class="wrap teams-sec" id="teams">
+  <h2>团队编制：按职业选一队机器人</h2>
+  <p>选你的职业，我们点亮能合力覆盖你工作的 4 到 5 个机器人。每个机器人都是 Grok Bot 商店里的真实模板；创始人团队的成员与分工已写全，其余团队先给简介，成员名单待补全。</p>
+  <div id="teamsList"></div>
+</section>
+
+<footer class="atlas-foot">
+  <span id="footerText"></span>
+  <span class="spacer"></span>
+  <button class="about-link" id="aboutBtn">关于本站</button>
+  <span>原站：grokbotguide.dev</span>
+</footer>
+
+<div class="modal-back" id="contentsModal">
+  <div class="modal contents">
+    <div class="m-head"><h2>目录</h2><span class="spacer"></span><button class="round-btn" data-close="contentsModal" aria-label="关闭">×</button></div>
+    <div class="contents-cols" id="contentsCols"></div>
+  </div>
+</div>
+
+<div class="modal-back" id="aboutModal">
+  <div class="modal about">
+    <div class="m-head"><h2>关于本站</h2><span class="spacer"></span><button class="round-btn" data-close="aboutModal" aria-label="关闭">×</button></div>
+    <div id="aboutBody"></div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script>
+/* 适配层：把图谱分类色换成新体系的降饱和色，再交给 app.js 渲染 */
+(function () {
+  var muted = {
+    start: "#AE8F3E", bots: "#7C97AE", community: "#C07B58", apps: "#98917F",
+    prompts: "#9787B5", patterns: "#82A37E", sources: "#6FA3A0"
+  };
+  Object.keys(muted).forEach(function (k) { if (CATS[k]) CATS[k].color = muted[k]; });
+  SITE_META.entries.forEach(function (e) { if (muted[e.cat]) e.color = muted[e.cat]; });
+})();
+</script>
+<script src="app.js"></script>
+<script>
+/* 面板开合时让画布重新量尺寸；团队编制渲染 */
+(function () {
+  "use strict";
+  var panel = document.getElementById("detailPanel");
+  if (panel && window.MutationObserver) {
+    new MutationObserver(function () { window.dispatchEvent(new Event("resize")); })
+      .observe(panel, { attributes: true, attributeFilter: ["class"] });
+  }
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+  document.getElementById("teamsList").innerHTML = TEAMS.map(function (t) {
+    var h = '<div class="team-block"><h3>' + esc(t.name) + "团队" + '<span class="tc">' + t.count + " 个机器人</span></h3>";
+    h += '<p class="tdesc">' + esc(t.desc) + "</p>";
+    if (t.members) {
+      h += t.members.map(function (m) {
+        var bot = NODE_BY_ID[m.ref];
+        return '<div class="tmember"><b>' + esc(bot ? bot.title : m.ref) + "</b><span>" + esc(m.note) + "</span></div>";
+      }).join("");
+    }
+    if (t.note) h += '<p class="tdesc" style="margin-top:8px">' + esc(t.note) + "</p>";
+    if (t.pending) h += '<div class="pending-note">简介，成员名单待补全。</div>';
+    return h + "</div>";
+  }).join("");
+})();
+</script>
+</body>
+</html>
