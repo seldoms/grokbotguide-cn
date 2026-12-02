@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<!--
+  Grok Bot OS 中文版 — 「Grok 官方风」版 · 编（图谱）
+  图谱逻辑与数据复用主站 ../app.js + ../data.js，外壳与配色换成本目录的官方风 token
+  （近黑 #0a0a0a、纯白前景、发丝线、胶囊按钮、等宽大写标签，提炼过程见 index.html 文件头注释）。
+-->
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>编 · 机器人图谱 — Grok Bot 指南中文版 · 官方风</title>
+<meta name="description" content="非官方中文站（官方风）：Grok Bot 知识图谱——入门、官方机器人、社区、应用、提示词、模式、来源，两百多个节点点开看详情。">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="atlas.css">
+</head>
+<body>
+
+<header class="topnav">
+  <div class="topnav-in">
+    <a class="logo" href="index.html"><span class="glyph" aria-hidden="true"></span>Grok Bot · 中文指南</a>
+    <nav aria-label="栏目">
+      <a href="../learn.html">学 Learn</a>
+      <a href="atlas.html">编 Atlas</a>
+      <a href="../rules.html">法 Rules</a>
+      <a href="../cases.html">例 Cases</a>
+      <a href="../lab.html">练 Lab</a>
+      <a href="../sources.html">源 Sources</a>
+    </nav>
+    <a class="pill solid" href="https://grok.com/refer/bot?code=VNRKPA5R7CT5" target="_blank" rel="noopener">领 2 周 Premium</a>
+  </div>
+</header>
+
+<div class="wrap atlas-head">
+  <p class="eyebrow">Atlas · 编</p>
+  <h1>机器人图谱</h1>
+  <p>整本手册装在一张图里：点任意气泡看详情，底部图例可按类别筛选。拖动画布平移，滚轮缩放。</p>
+</div>
+
+<div class="wrap atlas-shell">
+  <div class="atlas-frame">
+    <div class="appbar">
+      <button class="pill" id="brandBtn"><span id="brandName">Grok Bot OS 中文版</span></button>
+      <button class="pill" id="contentsBtn">目录</button>
+      <button class="pill" id="buildBtn">做一个机器人</button>
+      <button class="pill" id="teamsBtn">团队</button>
+      <div class="appbar-right">
+        <div class="search-wrap">
+          <input id="searchInput" type="text" placeholder="搜索机器人、提示词、应用…" autocomplete="off">
+          <div class="search-results" id="searchResults"></div>
+        </div>
+        <span class="pill" id="clockPill" title="导览时长">15:00</span>
+        <button class="pill" id="themeBtn" title="深色 / 浅色切换">◐</button>
+      </div>
+    </div>
+
+    <main class="atlas-main">
+      <aside class="left" id="leftCol">
+        <p class="eyebrow" id="eyebrow"></p>
+        <h2 id="mainTitle"></h2>
+        <p class="intro" id="mainIntro"></p>
+        <p class="sub" id="mainSub"></p>
+        <div id="entryCards"></div>
+        <div class="stats" id="statsRow"></div>
+        <button class="btn-black" id="tourBtn">▶ 开始 15 分钟导览</button>
+      </aside>
+
+      <section class="graph" id="graphSection">
+        <canvas id="graphCanvas"></canvas>
+        <div class="graph-hint">拖动平移 · 滚轮缩放 · 点气泡看详情</div>
+        <div class="legend" id="legend"></div>
+        <button class="legend-reset" id="resetView" title="重置视图">↺</button>
+      </section>
+
+      <aside class="detail" id="detailPanel"></aside>
+    </main>
+  </div>
+</div>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p class="foot-mono">Grok Bot · 中文指南 — 官方风版本</p>
+    <p><span id="footerText"></span></p>
+    <p><button class="text-link" id="aboutBtn">关于本站</button> · <a href="index.html">回官方风首页</a> · 原站：grokbotguide.dev</p>
+  </div>
+</footer>
+
+<div class="modal-back" id="contentsModal">
+  <div class="modal contents">
+    <div class="m-head"><h2>目录</h2><span class="spacer"></span><button class="round-btn" data-close="contentsModal">×</button></div>
+    <div class="contents-cols" id="contentsCols"></div>
+  </div>
+</div>
+
+<div class="modal-back" id="aboutModal">
+  <div class="modal about">
+    <div class="m-head"><h2>关于本站</h2><span class="spacer"></span><button class="round-btn" data-close="aboutModal">×</button></div>
+    <div id="aboutBody"></div>
+  </div>
+</div>
+
+<a class="invite-bubble" href="https://grok.com/refer/bot?code=VNRKPA5R7CT5" target="_blank" rel="noopener" title="通过邀请链接注册，免费使用 2 周 Premium">
+  <span class="ib-tag">限时邀请</span>
+  <span class="ib-big">免费 2 周</span>
+  <span class="ib-mid">Premium 会员</span>
+  <span class="ib-cta">点我接受邀请</span>
+</a>
+
+<script src="../data.js"></script>
+<script src="../app.js"></script>
+</body>
+</html>

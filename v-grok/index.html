@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<!--
+  Grok Bot OS 中文版 — 「Grok 官方风」版（v-grok）
+  非官方中文站。本页学的是 x.ai / grok.com 的设计语言（配色、布局、组件形态），
+  页面文字全部为本站自有中文内容，不复制官方文案。
+
+  ===== 设计语言研究提炼（2026-12-02）=====
+  来源页面：
+    A. https://x.ai/bot/marketplace（Bot 市场：分类标题+计数、条目=名称/作者/两三行描述/「Add」胶囊按钮）
+    B. https://x.ai/bot/guides/grok-bot-for-work（指南长文：日期小字、大标题、宽行距正文、文内文字链）
+    C. https://grok.com（落地页：近黑画布、居中大标题、单一主行动、圆角面板、发丝线）
+    D. x.ai 设计 token 分析（VoltAgent/awesome-design-md 与 DevNewbie1826/skills 的 x.ai DESIGN.md，两份互相印证）
+
+  Token 清单（本页实际采用值）：
+    底色 canvas        #0a0a0a（近黑，非纯黑）
+    抬升面 canvas-soft  #1a1c20 ／ 卡片面 #131417
+    发丝线 hairline     #212327 ／ 边框 rgba(255,255,255,0.12)，强边框 0.25
+    主文字 ink          #ffffff
+    正文 body           #dadbdf
+    次要文字 mute       #7d8187 ／ 弱文字 #9e9e9e（grok.com text-secondary）
+    点缀（极克制）      sunset #ff7a17（官方 token 中仅用于产品插图与小处强调，本页只用于 eyebrow 圆点与「规矩」标签）
+    字体 无衬线         Universal Sans（xAI 自有字体，不可得）→ 回退 Inter, system-ui 及中文系统黑体栈
+    字体 等宽           Geist Mono / IBM Plex Mono → 回退 ui-monospace 栈；用于 eyebrow、按钮、数字，uppercase + 1.4px 字距
+    字号节奏            display 96/72/48（负字距 -2.4/-1.8/-1.2px 的比例感，本页 hero 用 clamp 44–76px、-1.6px）
+                        section 标题 40px/400，正文 16px/1.5，说明 14–15px，小字 12px
+    按钮                9999px 全胶囊：主按钮白底黑字，次按钮 1px rgba(255,255,255,0.25) 描边、透明底
+    卡片                小圆角（8–16px）、1px 发丝线边框、无阴影
+    布局                内容宽 1200px，通栏深色，区块以发丝线分隔，大量留白（区块上下 88px）
+    深浅色              官方为深色优先（dark-first），本页全深色，不做浅色版
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grok Bot 指南中文版 · 官方风 — 当机器人能干活了，人该干什么？</title>
+<meta name="description" content="非官方中文站（Grok 官方设计语言版）：人、事、项目、时间、Bot——五要素讲清这个时代的人机协作。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topnav">
+  <div class="topnav-in">
+    <a class="logo" href="index.html"><span class="glyph" aria-hidden="true"></span>Grok Bot · 中文指南</a>
+    <nav aria-label="栏目">
+      <a href="../learn.html">学 Learn</a>
+      <a href="atlas.html">编 Atlas</a>
+      <a href="../rules.html">法 Rules</a>
+      <a href="../cases.html">例 Cases</a>
+      <a href="../lab.html">练 Lab</a>
+      <a href="../sources.html">源 Sources</a>
+    </nav>
+    <a class="pill solid" href="https://grok.com/refer/bot?code=VNRKPA5R7CT5" target="_blank" rel="noopener">领 2 周 Premium</a>
+  </div>
+</header>
+
+<main>
+  <!-- Hero -->
+  <div class="wrap">
+    <section class="hero">
+      <p class="eyebrow">Grok Bot · 人机协作手册 · 非官方中文版</p>
+      <h1>当机器人能干活了，人该干什么？</h1>
+      <p class="answer">人管<b>判断</b>，Bot 管<b>执行</b>，事在<b>台账</b>里流动，时间由<b>例程</b>驱动。</p>
+      <p class="sub">Grok Bot 不是一个会答题的聊天框，而是一支能替你干活的机器人队伍。这本站先把 Grok Bot 的玩法讲全，再往前走一步：机器人怎么编成队伍、事怎么在人和机器人之间流动、人的时间该花在哪。五个概念，是整本站的骨架。</p>
+      <div class="hero-cta">
+        <a class="pill solid" href="../learn.html">从入门开始</a>
+        <a class="pill" href="atlas.html">看机器人图谱</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hstat"><span class="num">55</span><span class="lab">官方机器人</span></div>
+        <div class="hstat"><span class="num">13</span><span class="lab">入门卡片</span></div>
+        <div class="hstat"><span class="num">12</span><span class="lab">协作模式</span></div>
+        <div class="hstat"><span class="num">18</span><span class="lab">官方提示词</span></div>
+        <div class="hstat"><span class="num">05</span><span class="lab">核心要素</span></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 五要素 -->
+  <section class="block">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">The Five Elements</p>
+        <h2>五要素</h2>
+        <p>人和机器人协作，说到底只有五样东西：做判断的人、干活的 Bot、装事的项目、流动的事、和驱动一切的时间。每一样都有自己的规矩。</p>
+      </div>
+      <div class="el-grid">
+
+        <article class="el-card wide">
+          <div class="el-top"><h3 class="el-name">人</h3><span class="el-idx">01 / Human</span></div>
+          <p class="el-role" style="margin:0 0 14px;">判断者</p>
+          <p class="el-concept">人只干三件事：<b>定方向、做判断、踩刹车</b>。其余的活都交出去——但每一件交出去的事，都先把边界说清。</p>
+          <div class="el-line rule"><span class="el-tag">规矩</span><p>花钱、给真人发消息、生产上线，永远人拍板。机器人可以把一切准备好，就是不能替你按下去。</p></div>
+          <div class="el-line"><span class="el-tag ex">例子</span><p>上线守门机器人把测试结果和风险清单备齐，只出证据；人看完点了确认，才发布。</p></div>
+        </article>
+
+        <article class="el-card wide">
+          <div class="el-top"><h3 class="el-name">Bot</h3><span class="el-idx">02 / Bot</span></div>
+          <p class="el-role" style="margin:0 0 14px;">执行者</p>
+          <p class="el-concept"><b>一岗一责</b>的执行者：有记忆、有例程、有权限边界，干活留痕。它不自证清白，也不越权帮忙。</p>
+          <div class="el-line rule"><span class="el-tag">规矩</span><p>不自证、不越权——巡检机器人只开单不修，修复机器人不自审、也不合并自己的代码。</p></div>
+          <div class="el-line"><span class="el-tag ex">例子</span><p>验收机器人用一个全新的上下文当裁判，复跑全部检查，全绿了才放行合并。</p></div>
+        </article>
+
+        <article class="el-card">
+          <div class="el-top"><h3 class="el-name">项目</h3><span class="el-idx">03 / Project</span></div>
+          <p class="el-role" style="margin:0 0 14px;">容器</p>
+          <p class="el-concept"><b>一个项目一个台账</b>，人和 Bot 在同一个台账里接续工作。谁接手，先读台账，再动手。</p>
+          <div class="el-line rule"><span class="el-tag">规矩</span><p>项目卡必须写状态和接续点——那是写给下一个接手的人（或机器人）看的。</p></div>
+          <div class="el-line"><span class="el-tag ex">例子</span><p>任何 agent 改了项目，先在台账里登记：改了什么、为什么、下一步在哪。</p></div>
+        </article>
+
+        <article class="el-card">
+          <div class="el-top"><h3 class="el-name">事</h3><span class="el-idx">04 / Work</span></div>
+          <p class="el-role" style="margin:0 0 14px;">流动的工作单元</p>
+          <p class="el-concept">一切事都变成工单：<b>有证据、有状态、有负责人、有完成标志</b>，在人和 Bot 之间交接。</p>
+          <div class="el-line rule"><span class="el-tag">规矩</span><p>没有工单的事不存在；交接就是产品——交出去的东西，要让接的人能直接干。</p></div>
+          <div class="el-line"><span class="el-tag ex">例子</span><p>客户一句话 → 转成变更单 → 改完发预览确认 → 点头了才进正式版。</p></div>
+        </article>
+
+        <article class="el-card">
+          <div class="el-top"><h3 class="el-name">时间</h3><span class="el-idx">05 / Time</span></div>
+          <p class="el-role" style="margin:0 0 14px;">节奏</p>
+          <p class="el-concept">例程是 Bot 的心跳：晨报、巡检、夜间队列各按各的表走；领活带租约，防两个节点抢同一件活。</p>
+          <div class="el-line rule"><span class="el-tag">规矩</span><p>人的时间只花在判断上。机器的时间表排满，人的日程留白——睡眠是底线。</p></div>
+          <div class="el-line"><span class="el-tag ex">例子</span><p>23:00 夜间队列开工，人睡觉，节点干活；第二天 07:30，晨报已经在手机里了。</p></div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 一日时间线 -->
+  <section class="block">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">One Day</p>
+        <h2>一天怎么转</h2>
+        <p>把五要素放进真实的一天：人只出现在需要判断的点上，其余时间，事在台账里自己流动。</p>
+      </div>
+      <div class="timeline">
+        <div class="tl-row"><span class="tl-time">07:30</span><span class="tl-what">晨报</span><span class="tl-desc">昨夜巡检开了 3 张单、生成队列完成 12 条、1 项待批，拼成一份发到手机；人花 5 分钟批完待批项。</span></div>
+        <div class="tl-row"><span class="tl-time">09:00</span><span class="tl-what">客户变更单进队列</span><span class="tl-desc">客户在微信里提的两处页面修改被转成标准变更单，总管机器人派给修复机器人。</span></div>
+        <div class="tl-row"><span class="tl-time">11:30</span><span class="tl-what">验收全绿，演示更新</span><span class="tl-desc">修复完成，门禁全绿，演示环境自动更新；预览链接经人审后发回客户确认。</span></div>
+        <div class="tl-row"><span class="tl-time">15:00</span><span class="tl-what">证据清单交回</span><span class="tl-desc">文档分析机器人交回一批带锚点的证据清单，专家只看清单复核，不用通读原文。</span></div>
+        <div class="tl-row"><span class="tl-time">18:00</span><span class="tl-what">当日汇总</span><span class="tl-desc">总管机器人出汇总：谁在等谁、哪单超期，一目了然。</span></div>
+        <div class="tl-row"><span class="tl-time">23:00</span><span class="tl-what">夜间队列开工</span><span class="tl-desc">全量巡检、批量生成、长任务趁夜里跑完。人睡觉，节点干活。</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 去处 -->
+  <section class="block">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Index</p>
+        <h2>从这里往下走</h2>
+        <p>六个去处，对应六个问题：怎么上手、怎么编队、规矩是什么、真有人这么干吗、我现在就想做一个、这些内容哪来的。</p>
+      </div>
+      <div class="dest-list">
+        <a class="dest-row" href="../learn.html">
+          <span class="dest-mark">学</span>
+          <span class="dest-main"><b>入门</b><span>13 张卡顺读一遍，搞懂机器人、记忆、例程和权限；附术语表与定价。</span></span>
+          <span class="pill">进入</span>
+        </a>
+        <a class="dest-row" href="atlas.html">
+          <span class="dest-mark">编</span>
+          <span class="dest-main"><b>图谱与编制</b><span>两百多个节点的关系图谱（本版式呈现），加上按职业分的团队编制。</span></span>
+          <span class="pill">进入</span>
+        </a>
+        <a class="dest-row" href="../rules.html">
+          <span class="dest-mark">法</span>
+          <span class="dest-main"><b>模式与提示词</b><span>12 条协作模式逐条讲透，18 个官方提示词拿来就用。</span></span>
+          <span class="pill">进入</span>
+        </a>
+        <a class="dest-row" href="../cases.html">
+          <span class="dest-mark">例</span>
+          <span class="dest-main"><b>实战样例</b><span>一个人的多设备、多 IM、多渠道编制，照着就能搭一套自己的。</span></span>
+          <span class="pill">进入</span>
+        </a>
+        <a class="dest-row" href="../lab.html">
+          <span class="dest-mark">练</span>
+          <span class="dest-main"><b>演练场</b><span>写一句话岗位描述，现场生成你的第一个 Bot。</span></span>
+          <span class="pill">进入</span>
+        </a>
+        <a class="dest-row" href="../sources.html">
+          <span class="dest-mark">源</span>
+          <span class="dest-main"><b>来源与关于</b><span>全部出处清单，以及本站的非官方声明。</span></span>
+          <span class="pill">进入</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p class="foot-mono">Grok Bot · 中文指南 — 官方风版本</p>
+    <p>非官方中文站，与 xAI 无关。内容素材来自 x.ai 官方指南，原站 grokbotguide.dev，本站为学习交流用途。本页设计语言借鉴 x.ai / grok.com 官方页面，文字为本站自有内容。</p>
+    <p><a href="https://grok.com/refer/bot?code=VNRKPA5R7CT5" target="_blank" rel="noopener">通过邀请链接注册 Grok，免费使用 2 周 Premium 会员</a></p>
+  </div>
+</footer>
+
+<a class="invite-bubble" href="https://grok.com/refer/bot?code=VNRKPA5R7CT5" target="_blank" rel="noopener" title="通过邀请链接注册，免费使用 2 周 Premium">
+  <span class="ib-tag">限时邀请</span>
+  <span class="ib-big">免费 2 周</span>
+  <span class="ib-mid">Premium 会员</span>
+  <span class="ib-cta">点我接受邀请</span>
+</a>
+
+</body>
+</html>
